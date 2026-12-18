@@ -293,17 +293,24 @@
         .hero, .aviso { transform: none; }
       }
 
-      /* ---------- Folha ampliada (tela cheia com zoom) ---------- */
+      /* ---------- Folha ampliada (tela cheia com zoom) ----------
+         A folha ocupa a tela toda: os controles flutuam sobre ela e
+         somem sozinhos. A imagem é sempre a original em resolução
+         cheia, e o zoom redimensiona a imagem de verdade (não só
+         estica o desenho), para cada parte ficar nítida ao ler. */
       .lb {
         position: fixed; inset: 0; z-index: 50;
-        display: none; flex-direction: column;
+        display: none;
         background: #120d08;
         color: #fff;
       }
-      .lb.open { display: flex; }
+      .lb.open { display: block; }
       .lb-top {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 3;
         display: flex; align-items: center; gap: 14px;
-        padding: 14px 16px 10px;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 26px;
+        background: linear-gradient(rgba(10,7,4,.88), rgba(10,7,4,0));
+        transition: opacity .4s ease;
       }
       .lb-caption { flex: 1 1 auto; min-width: 0; }
       .lb-caption .lb-title {
@@ -323,7 +330,7 @@
       .lb-btn:active { background: rgba(255,255,255,.24); }
       .lb-btn[disabled] { opacity: .35; cursor: default; }
       .lb-stage {
-        flex: 1 1 auto; min-height: 0;
+        position: absolute; inset: 0;
         display: flex; align-items: center; justify-content: center;
         overflow: hidden;
         touch-action: none;
@@ -332,23 +339,197 @@
       .lb-stage.zoomed { cursor: grab; }
       .lb-stage.dragging { cursor: grabbing; }
       .lb-stage img {
-        max-width: 96vw; max-height: 100%;
-        width: auto; height: auto;
+        flex: 0 0 auto;
+        height: auto;
         background: #fff;
         box-shadow: 0 16px 44px rgba(0,0,0,.55);
         user-select: none; -webkit-user-select: none;
         -webkit-user-drag: none;
-        will-change: transform;
       }
+      .lb-loading {
+        position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%);
+        z-index: 2; margin: 0; white-space: nowrap;
+        background: rgba(10,7,4,.82); color: #f3e7cf;
+        font-size: 16px; font-weight: 700;
+        padding: 9px 18px; border-radius: 999px;
+        display: none;
+      }
+      .lb.loading .lb-loading { display: block; }
       .lb-bottom {
+        position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+        padding: 30px 14px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: linear-gradient(rgba(10,7,4,0), rgba(10,7,4,.88));
+        transition: opacity .4s ease;
+      }
+      .lb-controls {
         display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
         gap: 10px;
-        padding: 12px 14px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .lb.chrome-hidden .lb-top, .lb.chrome-hidden .lb-bottom {
+        opacity: 0; pointer-events: none;
       }
       .lb-zoom-label { min-width: 74px; text-align: center; font-size: 17px; font-weight: 700; }
       .lb-hint {
-        margin: 0; padding: 0 16px 4px;
+        margin: 10px 0 0;
         text-align: center; font-size: 15px; color: #d8cbb2;
+      }
+
+      /* ---------- Botão do modo TV ---------- */
+      .tv-launch { margin-top: 26px; text-align: center; }
+      .tv-launch button {
+        display: inline-flex; align-items: center; gap: 12px;
+        min-height: 68px; padding: 16px 34px;
+        background: var(--petrol-deep); color: #fff;
+        border: 3px solid var(--gold-bar); border-radius: 999px;
+        box-shadow: 0 12px 26px rgba(74,45,16,.38);
+        font: inherit; font-size: 22px; font-weight: 700; line-height: 1.25;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .tv-launch button:active { transform: scale(.985); }
+      .tv-launch .tv-play {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: var(--gold-bar); color: #fff; font-size: 18px; flex: 0 0 auto;
+      }
+      .tv-launch p {
+        margin: 12px auto 0; max-width: 620px;
+        font-size: 17px; line-height: 1.45; color: #4a3319;
+        background: rgba(255, 253, 246, .72); border-radius: 8px; padding: 8px 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .tv-launch p { color: #ecdfc6; background: rgba(23, 19, 16, .55); }
+      }
+      .tv-launch code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; }
+
+      /* ---------- Modo TV: slides em tela cheia para o Salão ----------
+         Mesmo link com ?tv=1 no final abre direto aqui: uma folha por
+         vez, grande, trocando sozinha. Margens largas (overscan) e
+         letras grandes para ler de longe, do fundo do Salão. */
+      .tv {
+        position: fixed; inset: 0; z-index: 60;
+        display: none; flex-direction: column;
+        background:
+          radial-gradient(rgba(255, 242, 214, .07) 1.2px, transparent 1.3px),
+          linear-gradient(150deg, #123a42, #0d2b31 62%, #0a2227);
+        background-size: 26px 26px, 100% 100%;
+        color: #fff;
+        padding: 3.2vh 3.6vw calc(2.4vh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .tv.open { display: flex; }
+      .tv.controls-hidden { cursor: none; }
+      .tv-top, .tv-bottom { transition: opacity .45s ease; }
+      .tv.controls-hidden .tv-top, .tv.controls-hidden .tv-controls,
+      .tv.controls-hidden .tv-hint { opacity: 0; pointer-events: none; }
+      .tv-hint { transition: opacity .45s ease; }
+      .tv-top {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+        padding-bottom: 1.6vh; border-bottom: 3px solid var(--gold-bar);
+      }
+      .tv-top .tv-cong {
+        margin: 0; font-size: clamp(17px, 1.7vw, 26px); font-weight: 700;
+        letter-spacing: .06em; text-transform: uppercase; color: #e9cf8a;
+      }
+      .tv-top .tv-count {
+        margin: 0; flex: 0 0 auto;
+        font-size: clamp(17px, 1.7vw, 26px); font-weight: 700; color: #bfe0e6;
+        font-variant-numeric: tabular-nums;
+      }
+      .tv-main {
+        flex: 1 1 auto; min-height: 0;
+        display: grid; grid-template-columns: minmax(300px, 33%) minmax(0, 1fr);
+        gap: 3vw; align-items: center;
+        padding: 2.4vh 0;
+      }
+      .tv-info { min-width: 0; }
+      .tv-info .tv-secao {
+        margin: 0 0 14px; font-size: clamp(18px, 1.9vw, 30px); font-weight: 700;
+        letter-spacing: .07em; text-transform: uppercase; color: #e9cf8a; line-height: 1.3;
+      }
+      .tv-info h2 {
+        margin: 0; font-size: clamp(36px, 4.4vw, 72px); line-height: 1.12;
+        font-weight: 700; overflow-wrap: break-word;
+      }
+      .tv-info .tv-sub {
+        margin: 20px 0 0; font-size: clamp(21px, 2.2vw, 34px);
+        line-height: 1.4; color: #dcebee;
+      }
+      .tv-info .tv-rule { width: 96px; height: 5px; border-radius: 3px; background: var(--gold-bar); margin-top: 30px; }
+      .tv-figure {
+        margin: 0; min-height: 0; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .tv-figure img {
+        display: block; max-width: 100%; max-height: 100%;
+        width: auto; height: auto; object-fit: contain;
+        background: #fff; border: 3px solid var(--gold-bar); border-radius: 6px;
+        box-shadow: 0 26px 60px rgba(0,0,0,.55);
+      }
+      /* Troca de folha: um respiro suave, sem distrair quem está lendo */
+      .tv-main { animation: none; }
+      .tv-main.troca { animation: tv-troca .55s ease both; }
+      @keyframes tv-troca {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: none; }
+      }
+      /* Slide de abertura */
+      .tv.is-title .tv-main { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+      .tv.is-title .tv-figure { display: none; }
+      .tv.is-title .tv-info .tv-rule { margin-left: auto; margin-right: auto; }
+      .tv.is-title .tv-info h2 { font-size: clamp(52px, 7.5vw, 118px); }
+      .tv-lugares {
+        display: none; flex-wrap: wrap; justify-content: center; gap: 12px;
+        margin: 38px auto 0; max-width: 1100px; padding: 0; list-style: none;
+      }
+      .tv.is-title .tv-lugares { display: flex; }
+      .tv-lugares li {
+        font-size: clamp(17px, 1.7vw, 26px); font-weight: 700; line-height: 1.25;
+        color: #e3f0f2; border: 2px solid rgba(233, 207, 138, .55);
+        border-radius: 999px; padding: 10px 22px;
+      }
+      .tv-bottom { flex: 0 0 auto; }
+      .tv-progress {
+        height: 7px; border-radius: 4px; overflow: hidden;
+        background: rgba(255,255,255,.18); margin-bottom: 16px;
+      }
+      .tv-progress-bar { height: 100%; width: 0; background: var(--gold-bar); border-radius: 4px; }
+      .tv-controls {
+        display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+        gap: 14px; transition: opacity .45s ease;
+      }
+      .tv-btn {
+        min-width: 64px; min-height: 64px; padding: 12px 26px;
+        border: 2px solid rgba(255,255,255,.55); border-radius: 16px;
+        background: rgba(255,255,255,.10); color: #fff;
+        font: inherit; font-size: clamp(18px, 1.6vw, 24px); font-weight: 700; line-height: 1.2;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .tv-btn:active, .tv-btn:focus-visible { background: rgba(255,255,255,.26); }
+      .tv-btn.tv-pause { background: var(--gold-bar); border-color: #e9cf8a; min-width: 150px; }
+      .tv-hint {
+        margin: 12px 0 0; text-align: center;
+        font-size: clamp(15px, 1.3vw, 20px); color: #b9cfd3;
+      }
+      /* Celular em pé com ?tv=1: informação em cima, folha embaixo */
+      @media (max-aspect-ratio: 1/1) {
+        .tv { overflow: hidden; }
+        .tv-top .tv-cong, .tv-top .tv-count { font-size: 14px; }
+        .tv-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px; align-items: stretch; overflow: hidden; }
+        .tv-info { text-align: center; max-height: 100%; overflow: hidden; }
+        .tv-info .tv-rule { margin: 14px auto 0; }
+        .tv-info h2 { font-size: clamp(28px, 8vw, 44px); }
+        .tv-info .tv-sub { margin-top: 8px; font-size: 19px; }
+        .tv-info .tv-secao { font-size: 16px; margin-bottom: 8px; }
+        .tv.is-title .tv-main { grid-template-rows: minmax(0, 1fr); align-items: center; }
+        .tv.is-title .tv-info h2 { font-size: clamp(38px, 11vw, 54px); }
+        .tv.is-title .tv-secao { display: none; }
+        .tv-lugares { margin-top: 16px; gap: 6px; }
+        .tv-lugares li { font-size: 13.5px; padding: 5px 11px; }
+        .tv-btn { min-height: 46px; padding: 8px 15px; font-size: 16.5px; }
+        .tv-hint { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tv-main.troca { animation: none; }
+        .tv-top, .tv-bottom, .tv-controls { transition: none; }
       }
 
       /* ---------- Widget ---------- */
@@ -393,6 +574,14 @@
         <span class="pin-dot" aria-hidden="true"></span>
         Folhas de <strong>novembro de 2026</strong>, do jeitinho que estão no quadro do Salão. <strong>Toque numa folha</strong> para vê-la grande, em tela cheia com zoom.
       </p>
+
+      <div class="tv-launch">
+        <button type="button" id="tv-open">
+          <span class="tv-play" aria-hidden="true">▶</span>
+          Assistir como slides — modo TV
+        </button>
+        <p>As folhas trocam sozinhas, uma por vez, em tela cheia. Na TV do Salão, salve este mesmo link com <code>?tv=1</code> no final: ele já abre girando, sem precisar tocar em nada.</p>
+      </div>
 
       <nav class="nav" aria-label="Lugares do quadro">
         <a href="#eventos"><span class="pin-dot" aria-hidden="true"></span>Próximos eventos</a>
@@ -760,7 +949,7 @@
     </main>
 
     <!-- Folha ampliada em tela cheia -->
-    <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden tabindex="-1">
       <div class="lb-top">
         <div class="lb-caption">
           <p class="lb-title" id="lb-title"></p>
@@ -771,13 +960,47 @@
       <div class="lb-stage" id="lb-stage">
         <img id="lb-img" alt="" draggable="false" />
       </div>
-      <p class="lb-hint">Toque duas vezes ou aperte + para ampliar · arraste para mover a folha</p>
+      <p class="lb-loading">Carregando a folha em resolução cheia…</p>
       <div class="lb-bottom">
-        <button type="button" class="lb-btn" id="lb-prev" aria-label="Folha anterior">← Anterior</button>
-        <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Diminuir zoom">−</button>
-        <span class="lb-zoom-label" id="lb-zoom-label">100%</span>
-        <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Aumentar zoom">+</button>
-        <button type="button" class="lb-btn" id="lb-next" aria-label="Próxima folha">Próxima →</button>
+        <div class="lb-controls">
+          <button type="button" class="lb-btn" id="lb-prev" aria-label="Folha anterior">← Anterior</button>
+          <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Diminuir zoom">−</button>
+          <span class="lb-zoom-label" id="lb-zoom-label">100%</span>
+          <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Aumentar zoom">+</button>
+          <button type="button" class="lb-btn" id="lb-next" aria-label="Próxima folha">Próxima →</button>
+        </div>
+        <p class="lb-hint">Pinça ou toque duas vezes para ampliar · arraste para ler cada parte da folha</p>
+      </div>
+    </div>
+
+    <!-- Modo TV: slides das folhas para a TV do Salão (?tv=1) -->
+    <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden tabindex="-1">
+      <div class="tv-top">
+        <p class="tv-cong">Congregação Jardim América · Rio Claro SP</p>
+        <p class="tv-count" id="tv-count"></p>
+      </div>
+      <div class="tv-main" id="tv-main">
+        <div class="tv-info">
+          <p class="tv-secao" id="tv-secao"></p>
+          <h2 id="tv-title"></h2>
+          <p class="tv-sub" id="tv-sub"></p>
+          <div class="tv-rule" aria-hidden="true"></div>
+          <ul class="tv-lugares" id="tv-lugares" aria-hidden="true"></ul>
+        </div>
+        <figure class="tv-figure">
+          <img id="tv-img" alt="" draggable="false" />
+        </figure>
+      </div>
+      <div class="tv-bottom">
+        <div class="tv-progress" aria-hidden="true"><div class="tv-progress-bar" id="tv-progress-bar"></div></div>
+        <div class="tv-controls">
+          <button type="button" class="tv-btn" id="tv-prev" aria-label="Folha anterior">← Anterior</button>
+          <button type="button" class="tv-btn tv-pause" id="tv-pause" aria-label="Pausar os slides">❚❚ Pausar</button>
+          <button type="button" class="tv-btn" id="tv-next" aria-label="Próxima folha">Próxima →</button>
+          <button type="button" class="tv-btn" id="tv-full" aria-label="Tela cheia">⛶ Tela cheia</button>
+          <button type="button" class="tv-btn" id="tv-exit" aria-label="Sair do modo TV">✕ Sair</button>
+        </div>
+        <p class="tv-hint">No controle remoto ou no teclado: ← → trocam a folha · espaço pausa · Esc sai</p>
       </div>
     </div>
 
@@ -788,6 +1011,12 @@
     </section>
 
     <script>
+      /* ================= Folha ampliada: tela toda, resolução cheia =================
+         A imagem exibida é sempre a folha original, sem redução. O zoom
+         muda o tamanho real da imagem na página (e não só estica um
+         desenho já pronto), então o texto continua nítido em qualquer
+         ampliação. Pinça, toque duplo no ponto que quer ler, arrastar
+         para passear pela folha e deslizar para o lado troca de folha. */
       (function () {
         var lb = document.getElementById("lightbox");
         var stage = document.getElementById("lb-stage");
@@ -800,34 +1029,68 @@
         var btnNext = document.getElementById("lb-next");
         var btnIn = document.getElementById("lb-zoom-in");
         var btnOut = document.getElementById("lb-zoom-out");
+        var MAX_SCALE = 6;
 
-        var group = [];      // folhas do lugar do quadro aberto
+        var group = [];
         var index = 0;
         var scale = 1, tx = 0, ty = 0;
+        var baseW = 0, baseH = 0;   // tamanho da folha cabendo na tela (zoom 100%)
         var lastFocus = null;
+        var chromeTimer = null;
 
-        function applyTransform() {
-          img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
-          zoomLabel.textContent = Math.round(scale * 100) + "%";
-          stage.classList.toggle("zoomed", scale > 1);
-          btnOut.disabled = scale <= 1;
-          btnIn.disabled = scale >= 4;
+        function fit() {
+          var item = group[index];
+          if (!item) return;
+          var sw = stage.clientWidth, sh = stage.clientHeight;
+          var k = Math.min(sw / item.w, sh / item.h);
+          baseW = Math.round(item.w * k);
+          baseH = Math.round(item.h * k);
         }
         function clampPan() {
-          var r = img.getBoundingClientRect();
-          var s = stage.getBoundingClientRect();
-          var maxX = Math.max(0, (r.width - s.width) / 2 + 40);
-          var maxY = Math.max(0, (r.height - s.height) / 2 + 40);
+          var maxX = Math.max(0, (baseW * scale - stage.clientWidth) / 2);
+          var maxY = Math.max(0, (baseH * scale - stage.clientHeight) / 2);
           tx = Math.min(maxX, Math.max(-maxX, tx));
           ty = Math.min(maxY, Math.max(-maxY, ty));
         }
-        function setScale(next) {
-          scale = Math.min(4, Math.max(1, next));
-          if (scale === 1) { tx = 0; ty = 0; }
-          applyTransform();
+        function render() {
           clampPan();
-          applyTransform();
+          img.style.width = Math.round(baseW * scale) + "px";
+          img.style.transform = "translate(" + Math.round(tx) + "px," + Math.round(ty) + "px)";
+          zoomLabel.textContent = Math.round(scale * 100) + "%";
+          stage.classList.toggle("zoomed", scale > 1.01);
+          btnOut.disabled = scale <= 1.01;
+          btnIn.disabled = scale >= MAX_SCALE - 0.01;
         }
+        /* Amplia mantendo parado o ponto sob o dedo/cursor. */
+        function setScale(next, focalX, focalY) {
+          next = Math.min(MAX_SCALE, Math.max(1, next));
+          if (focalX == null) {
+            focalX = stage.clientWidth / 2;
+            focalY = stage.clientHeight / 2;
+          }
+          var cx = focalX - stage.clientWidth / 2;
+          var cy = focalY - stage.clientHeight / 2;
+          var px = (cx - tx) / scale;
+          var py = (cy - ty) / scale;
+          scale = next;
+          tx = cx - px * scale;
+          ty = cy - py * scale;
+          if (scale === 1) { tx = 0; ty = 0; }
+          render();
+        }
+        function showChrome() {
+          lb.classList.remove("chrome-hidden");
+          clearTimeout(chromeTimer);
+          chromeTimer = setTimeout(function () {
+            if (lb.classList.contains("open")) {
+              lb.classList.add("chrome-hidden");
+              if (lb.contains(document.activeElement) && document.activeElement !== lb) {
+                lb.focus({ preventScroll: true });
+              }
+            }
+          }, 4000);
+        }
+        function preload(src) { var i = new Image(); i.src = src; }
         function show() {
           var item = group[index];
           titleEl.textContent = item.caption;
@@ -837,23 +1100,36 @@
           btnPrev.disabled = index <= 0;
           btnNext.disabled = index >= group.length - 1;
           scale = 1; tx = 0; ty = 0;
-          // Mostra a miniatura na hora e troca pela folha em alta resolução.
+          fit();
           img.alt = item.alt;
-          img.src = item.thumb;
-          var full = new Image();
-          full.onload = function () { if (group[index] === item) img.src = item.full; };
-          full.src = item.full;
-          applyTransform();
+          lb.classList.add("loading");
+          img.onload = function () {
+            if (group[index] !== item) return;
+            item.w = img.naturalWidth || item.w;
+            item.h = img.naturalHeight || item.h;
+            lb.classList.remove("loading");
+            fit();
+            render();
+          };
+          /* Direto a original em resolução cheia — nada de miniatura borrada antes. */
+          img.src = item.full;
+          if (img.complete && img.naturalWidth) img.onload();
+          render();
+          showChrome();
+          if (group[index + 1]) preload(group[index + 1].full);
+          if (group[index - 1]) preload(group[index - 1].full);
         }
         function open(btn) {
           var section = btn.closest("section.bloco");
           var buttons = Array.prototype.slice.call(section.querySelectorAll(".folha-abrir"));
           group = buttons.map(function (b) {
+            var thumbImg = b.querySelector("img");
             return {
               full: b.getAttribute("data-full"),
-              thumb: b.getAttribute("data-thumb"),
               caption: b.getAttribute("data-caption"),
-              alt: b.getAttribute("data-alt")
+              alt: b.getAttribute("data-alt"),
+              w: parseInt(thumbImg.getAttribute("width"), 10) || 898,
+              h: parseInt(thumbImg.getAttribute("height"), 10) || 1125
             };
           });
           index = buttons.indexOf(btn);
@@ -862,14 +1138,24 @@
           lb.classList.add("open");
           document.body.classList.add("lb-open");
           show();
-          btnClose.focus();
+          /* Tela cheia de verdade quando o aparelho permite. */
+          if (lb.requestFullscreen) {
+            var p = lb.requestFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          }
+          lb.focus({ preventScroll: true });
         }
         function close() {
-          lb.classList.remove("open");
+          lb.classList.remove("open", "chrome-hidden", "loading");
           lb.hidden = true;
           document.body.classList.remove("lb-open");
+          clearTimeout(chromeTimer);
           img.removeAttribute("src");
-          if (lastFocus) lastFocus.focus();
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          }
+          if (lastFocus) lastFocus.focus({ preventScroll: true });
         }
         function step(dir) {
           var next = index + dir;
@@ -880,38 +1166,63 @@
 
         document.querySelectorAll(".folha-abrir").forEach(function (btn) {
           btn.addEventListener("click", function () { open(btn); });
+          /* Já busca a folha original ao encostar o dedo/mouse, para abrir nítida na hora. */
+          btn.addEventListener("pointerdown", function () { preload(btn.getAttribute("data-full")); }, { passive: true });
         });
+        /* Com a página parada, busca as folhas originais aos poucos. */
+        function preloadAll() {
+          document.querySelectorAll(".folha-abrir").forEach(function (btn) {
+            preload(btn.getAttribute("data-full"));
+          });
+        }
+        if ("requestIdleCallback" in window) requestIdleCallback(preloadAll, { timeout: 4000 });
+        else setTimeout(preloadAll, 2500);
+
         btnClose.addEventListener("click", close);
         btnPrev.addEventListener("click", function () { step(-1); });
         btnNext.addEventListener("click", function () { step(1); });
-        btnIn.addEventListener("click", function () { setScale(scale + 0.5); });
-        btnOut.addEventListener("click", function () { setScale(scale - 0.5); });
+        btnIn.addEventListener("click", function () { setScale(scale * 1.45); showChrome(); });
+        btnOut.addEventListener("click", function () { setScale(scale / 1.45); showChrome(); });
+        lb.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "mouse") showChrome();
+        }, { passive: true });
 
         document.addEventListener("keydown", function (e) {
           if (!lb.classList.contains("open")) return;
+          showChrome();
           if (e.key === "Escape") close();
           else if (e.key === "ArrowLeft") step(-1);
           else if (e.key === "ArrowRight") step(1);
-          else if (e.key === "+" || e.key === "=") setScale(scale + 0.5);
-          else if (e.key === "-") setScale(scale - 0.5);
+          else if (e.key === "+" || e.key === "=") setScale(scale * 1.45);
+          else if (e.key === "-") setScale(scale / 1.45);
           else if (e.key === "Tab") {
             var focusables = [btnClose, btnPrev, btnOut, btnIn, btnNext].filter(function (b) { return !b.disabled; });
             var first = focusables[0], last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            if (focusables.indexOf(document.activeElement) === -1) {
+              e.preventDefault(); (e.shiftKey ? last : first).focus();
+            }
+            else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
             else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
           }
         });
+        window.addEventListener("resize", function () {
+          if (!lb.classList.contains("open")) return;
+          fit();
+          render();
+        });
 
-        // Toque duplo / clique duplo alterna o zoom; arrastar move a folha ampliada;
-        // dois dedos fazem pinça para ampliar.
+        /* Pinça amplia no ponto dos dedos; arrastar passeia pela folha
+           ampliada; toque duplo amplia onde tocou; deslizar para o
+           lado, sem zoom, troca de folha. */
         var pointers = new Map();
         var dragStart = null;
         var pinchStart = null;
-        var lastTap = 0;
+        var lastTap = 0, lastTapX = 0, lastTapY = 0;
 
         stage.addEventListener("pointerdown", function (e) {
           stage.setPointerCapture(e.pointerId);
           pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          showChrome();
           if (pointers.size === 1) {
             dragStart = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false };
           } else if (pointers.size === 2) {
@@ -929,31 +1240,42 @@
           if (pointers.size === 2 && pinchStart) {
             var pts = Array.from(pointers.values());
             var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-            if (pinchStart.dist > 0) setScale(pinchStart.scale * (dist / pinchStart.dist));
-          } else if (dragStart && scale > 1) {
+            var rect = stage.getBoundingClientRect();
+            var midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+            var midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+            if (pinchStart.dist > 0) setScale(pinchStart.scale * (dist / pinchStart.dist), midX, midY);
+          } else if (dragStart) {
             var dx = e.clientX - dragStart.x;
             var dy = e.clientY - dragStart.y;
             if (Math.abs(dx) + Math.abs(dy) > 6) dragStart.moved = true;
-            tx = dragStart.tx + dx;
-            ty = dragStart.ty + dy;
-            clampPan();
-            applyTransform();
-            stage.classList.add("dragging");
+            if (scale > 1.01) {
+              tx = dragStart.tx + dx;
+              ty = dragStart.ty + dy;
+              render();
+              stage.classList.add("dragging");
+            }
           }
         });
         function endPointer(e) {
           var wasDrag = dragStart && dragStart.moved;
+          var swipeX = dragStart ? e.clientX - dragStart.x : 0;
+          var swipeY = dragStart ? e.clientY - dragStart.y : 0;
           pointers.delete(e.pointerId);
           if (pointers.size < 2) pinchStart = null;
           if (pointers.size === 0) {
             stage.classList.remove("dragging");
-            if (!wasDrag && e.type === "pointerup") {
+            if (e.type === "pointerup" && wasDrag && scale <= 1.01 &&
+                Math.abs(swipeX) > 64 && Math.abs(swipeX) > Math.abs(swipeY) * 1.6) {
+              step(swipeX < 0 ? 1 : -1);
+            } else if (e.type === "pointerup" && !wasDrag) {
               var now = Date.now();
-              if (now - lastTap < 350) {
-                setScale(scale > 1 ? 1 : 2.5);
+              var rect = stage.getBoundingClientRect();
+              var x = e.clientX - rect.left, y = e.clientY - rect.top;
+              if (now - lastTap < 350 && Math.hypot(x - lastTapX, y - lastTapY) < 60) {
+                setScale(scale > 1.01 ? 1 : 2.8, x, y);
                 lastTap = 0;
               } else {
-                lastTap = now;
+                lastTap = now; lastTapX = x; lastTapY = y;
               }
             }
             dragStart = null;
@@ -963,8 +1285,223 @@
         stage.addEventListener("pointercancel", endPointer);
         stage.addEventListener("wheel", function (e) {
           e.preventDefault();
-          setScale(scale + (e.deltaY < 0 ? 0.25 : -0.25));
+          var rect = stage.getBoundingClientRect();
+          setScale(scale * (e.deltaY < 0 ? 1.18 : 1 / 1.18),
+                   e.clientX - rect.left, e.clientY - rect.top);
+          showChrome();
         }, { passive: false });
+      })();
+
+      /* ================= Modo TV: slides para a TV do Salão =================
+         O mesmo link com ?tv=1 no final abre direto aqui, girando as
+         folhas sozinho. Sem o ?tv=1, entra pelo botão "modo TV".
+         Cada folha fica 15 segundos (dá para mudar com &tempo=20). */
+      (function () {
+        var tv = document.getElementById("tv");
+        var main = document.getElementById("tv-main");
+        var img = document.getElementById("tv-img");
+        var secaoEl = document.getElementById("tv-secao");
+        var titleEl = document.getElementById("tv-title");
+        var subEl = document.getElementById("tv-sub");
+        var countEl = document.getElementById("tv-count");
+        var lugaresEl = document.getElementById("tv-lugares");
+        var bar = document.getElementById("tv-progress-bar");
+        var btnPrev = document.getElementById("tv-prev");
+        var btnNext = document.getElementById("tv-next");
+        var btnPause = document.getElementById("tv-pause");
+        var btnFull = document.getElementById("tv-full");
+        var btnExit = document.getElementById("tv-exit");
+        var btnOpen = document.getElementById("tv-open");
+
+        var params = new URLSearchParams(location.search);
+        var tempo = parseInt(params.get("tempo"), 10);
+        var DURACAO = (tempo >= 5 && tempo <= 60 ? tempo : 15) * 1000;
+
+        /* Slides montados das próprias folhas do quadro, na mesma ordem. */
+        var slides = [{
+          titulo: true,
+          secao: "Congregação Jardim América · Rio Claro SP",
+          nome: "Quadro de Anúncios",
+          sub: "As folhas do quadro, uma por vez — do jeitinho que estão no Salão.",
+          duracao: 9000
+        }];
+        var lugares = [];
+        document.querySelectorAll("section.bloco").forEach(function (section) {
+          var secao = section.querySelector("h2").textContent.trim();
+          lugares.push(secao);
+          section.querySelectorAll(".folha").forEach(function (folha) {
+            var btn = folha.querySelector(".folha-abrir");
+            slides.push({
+              secao: secao,
+              nome: folha.querySelector(".folha-head h3").textContent.trim(),
+              sub: folha.querySelector(".folha-sub").textContent.trim(),
+              full: btn.getAttribute("data-full"),
+              alt: btn.getAttribute("data-alt"),
+              duracao: DURACAO
+            });
+          });
+        });
+        lugares.forEach(function (nome) {
+          var li = document.createElement("li");
+          li.textContent = nome;
+          lugaresEl.appendChild(li);
+        });
+
+        var index = 0;
+        var tocando = false;
+        var restante = 0;
+        var ultimoTick = 0;
+        var timer = null;
+        var chromeTimer = null;
+        var lastFocus = null;
+        var wakeLock = null;
+
+        function preload(src) { if (src) { var i = new Image(); i.src = src; } }
+        function show() {
+          var slide = slides[index];
+          restante = slide.duracao;
+          tv.classList.toggle("is-title", !!slide.titulo);
+          secaoEl.textContent = slide.secao;
+          titleEl.textContent = slide.nome;
+          subEl.textContent = slide.sub;
+          countEl.textContent = slide.titulo
+            ? slides.length - 1 + " folhas no quadro"
+            : "Folha " + index + " de " + (slides.length - 1);
+          if (slide.full) {
+            img.alt = slide.alt;
+            img.src = slide.full;
+          } else {
+            img.removeAttribute("src");
+            img.alt = "";
+          }
+          bar.style.width = "0%";
+          main.classList.remove("troca");
+          void main.offsetWidth;
+          main.classList.add("troca");
+          preload(slides[(index + 1) % slides.length].full);
+          preload(slides[(index + 2) % slides.length].full);
+        }
+        function tick() {
+          if (!tocando) return;
+          var now = Date.now();
+          if (ultimoTick) restante -= now - ultimoTick;
+          ultimoTick = now;
+          var slide = slides[index];
+          var feito = Math.min(1, Math.max(0, 1 - restante / slide.duracao));
+          bar.style.width = (feito * 100).toFixed(1) + "%";
+          if (restante <= 0) {
+            index = (index + 1) % slides.length;
+            show();
+          }
+        }
+        function setTocando(next) {
+          tocando = next;
+          btnPause.innerHTML = tocando ? "❚❚ Pausar" : "▶ Continuar";
+          btnPause.setAttribute("aria-label", tocando ? "Pausar os slides" : "Continuar os slides");
+          ultimoTick = 0;
+          clearInterval(timer);
+          /* Relógio leve, 5x por segundo: TV fraca também aguenta. */
+          if (tocando) timer = setInterval(tick, 200);
+          else showChrome(true);
+        }
+        function step(dir) {
+          index = (index + dir + slides.length) % slides.length;
+          show();
+          ultimoTick = 0;
+          showChrome();
+        }
+        function showChrome(manter) {
+          tv.classList.remove("controls-hidden");
+          clearTimeout(chromeTimer);
+          if (!manter && tocando) {
+            chromeTimer = setTimeout(function () {
+              if (tv.classList.contains("open") && tocando) {
+                tv.classList.add("controls-hidden");
+                if (tv.contains(document.activeElement)) tv.focus({ preventScroll: true });
+              }
+            }, 4500);
+          }
+        }
+        function pedirWakeLock() {
+          if (!("wakeLock" in navigator)) return;
+          navigator.wakeLock.request("screen").then(function (lock) {
+            wakeLock = lock;
+          }).catch(function () {});
+        }
+        function telaCheia() {
+          if (document.fullscreenElement) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          } else if (tv.requestFullscreen) {
+            var q = tv.requestFullscreen();
+            if (q && q.catch) q.catch(function () {});
+          }
+        }
+        function open(comGesto) {
+          if (tv.classList.contains("open")) return;
+          lastFocus = document.activeElement;
+          index = 0;
+          tv.hidden = false;
+          tv.classList.add("open");
+          document.body.classList.add("lb-open");
+          show();
+          setTocando(true);
+          showChrome();
+          pedirWakeLock();
+          if (comGesto) telaCheia();
+          tv.focus({ preventScroll: true });
+        }
+        function close() {
+          setTocando(false);
+          tv.classList.remove("open", "controls-hidden");
+          tv.hidden = true;
+          document.body.classList.remove("lb-open");
+          clearTimeout(chromeTimer);
+          img.removeAttribute("src");
+          if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          }
+          /* Sai do ?tv=1 sem recarregar, para o link voltar ao normal. */
+          if (params.has("tv")) {
+            params.delete("tv");
+            var query = params.toString();
+            history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+          }
+          if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+        }
+
+        btnOpen.addEventListener("click", function () { open(true); });
+        btnPrev.addEventListener("click", function () { step(-1); });
+        btnNext.addEventListener("click", function () { step(1); });
+        btnPause.addEventListener("click", function () { setTocando(!tocando); showChrome(); });
+        btnFull.addEventListener("click", function () { telaCheia(); showChrome(); });
+        btnExit.addEventListener("click", close);
+        tv.addEventListener("pointermove", function () { showChrome(); }, { passive: true });
+        tv.addEventListener("pointerdown", function () { showChrome(); }, { passive: true });
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden && tv.classList.contains("open")) pedirWakeLock();
+          ultimoTick = 0;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!tv.classList.contains("open")) return;
+          showChrome();
+          if (e.key === "Escape") close();
+          else if (e.key === "ArrowLeft") step(-1);
+          else if (e.key === "ArrowRight") step(1);
+          else if ((e.key === " " || e.key === "Enter") &&
+                   (document.activeElement === tv || document.activeElement === document.body)) {
+            e.preventDefault();
+            setTocando(!tocando);
+          }
+          else if (e.key === "f" || e.key === "F") telaCheia();
+        });
+
+        /* ?tv=1 (o link salvo na TV do Salão) abre girando sozinho. */
+        var querTv = params.has("tv") && params.get("tv") !== "0" ||
+                     document.documentElement.dataset.hatchTarget === "tv";
+        if (querTv) open(false);
       })();
     </script>
   </body>
