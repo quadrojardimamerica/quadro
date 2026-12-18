@@ -1,0 +1,1732 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Quadro de Anúncios da Congregação Jardim América, Rio Claro SP: as folhas originais do quadro — reuniões, discursos, serviço de campo, designações, limpeza, anúncios e próximos eventos num link só." />
+    <link rel="icon" href="data:," />
+    <title>Quadro de Anúncios — Congregação Jardim América, Rio Claro SP</title>
+    <script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm" || target === "display_glasses") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #1c2b2e;
+        --muted: #4d6064;
+        --petrol: #1f5a66;
+        --petrol-deep: #17454e;
+        --gold: #8a6d1f;
+        --gold-bar: #96762a;
+        --paper: #fffdf6;
+        --wall: #e9e1d2;
+        --cork-a: #e2bf8a;
+        --cork-b: #cfa06e;
+        --frame: #7c4f2a;
+        --foot-ink: #4a3319;
+        --foot-strong: #3d2a12;
+        /* Padrão visual ao redor de cada folha original */
+        --fp-paper: #fffef9;
+        --fp-ink: #1c2b2e;
+        --fp-muted: #4d6064;
+        --fp-band: #17454e;
+        --fp-band-2: #1f5a66;
+        --fp-gold: #96762a;
+        --fp-tint: #eef4f4;
+        --fp-line: #cfdedd;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --wall: #171310;
+          --cork-a: #7a5633;
+          --cork-b: #5f4023;
+          --frame: #46301a;
+          --foot-ink: #ecdfc6;
+          --foot-strong: #fff6e3;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--wall);
+        color: var(--ink);
+        font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 20px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      body.lb-open { overflow: hidden; }
+
+      /* ---------- O quadro: cortiça com moldura de madeira ---------- */
+      .wrap {
+        max-width: 1320px;
+        margin: 18px auto;
+        padding: 36px 32px 46px;
+        background-color: var(--cork-b);
+        background-image:
+          radial-gradient(rgba(120, 72, 30, .20) 1.3px, transparent 1.4px),
+          radial-gradient(rgba(255, 242, 214, .28) 1px, transparent 1.1px),
+          radial-gradient(rgba(96, 56, 22, .14) 2px, transparent 2.1px),
+          linear-gradient(135deg, var(--cork-a), var(--cork-b));
+        background-size: 22px 22px, 17px 17px, 34px 34px, 100% 100%;
+        background-position: 0 0, 8px 11px, 15px 4px, 0 0;
+        border: 16px solid var(--frame);
+        border-radius: 30px;
+        box-shadow: inset 0 0 70px rgba(90, 55, 20, .38), 0 20px 44px rgba(60, 38, 14, .30);
+      }
+      @media (prefers-color-scheme: dark) {
+        .wrap { box-shadow: inset 0 0 70px rgba(0, 0, 0, .5), 0 20px 44px rgba(0, 0, 0, .55); }
+      }
+
+      .pin-dot {
+        position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+        width: 24px; height: 24px; border-radius: 50%; z-index: 3;
+        background: radial-gradient(circle at 35% 30%, #ff9a86, #c0392b 58%, #822216);
+        box-shadow: 0 4px 6px rgba(0,0,0,.38), inset 0 -3px 4px rgba(0,0,0,.32);
+        pointer-events: none;
+      }
+
+      /* ---------- Placa do título ---------- */
+      .hero {
+        position: relative;
+        background: var(--petrol-deep);
+        color: #fff;
+        border-radius: 10px;
+        padding: 34px 30px 30px;
+        box-shadow: 0 14px 30px rgba(74,45,16,.38);
+        text-align: center;
+        transform: rotate(-.3deg);
+      }
+      .hero .cong {
+        font-size: 19px; font-weight: 700; letter-spacing: .04em;
+        text-transform: uppercase; color: #bfe0e6; margin: 0 0 10px;
+      }
+      h1 { font-size: clamp(36px, 8vw, 52px); line-height: 1.12; margin: 0 0 12px; font-weight: 700; }
+      .hero .sub { font-size: 21px; line-height: 1.5; margin: 0 auto; max-width: 640px; color: #e3f0f2; }
+      .hero .sub strong { color: #fff; }
+      .hero-rule { width: 72px; height: 4px; border-radius: 2px; background: var(--gold-bar); margin: 22px auto 0; }
+
+      .aviso {
+        position: relative;
+        margin: 26px 0 0;
+        background: #fff3c4; color: #4a3400;
+        border-radius: 6px;
+        box-shadow: 0 10px 22px rgba(74,45,16,.30);
+        padding: 20px 24px;
+        font-size: 20px; line-height: 1.5; text-align: center;
+        transform: rotate(.4deg);
+      }
+      .aviso strong { font-weight: 700; }
+
+      /* ---------- Bilhetes de navegação ---------- */
+      .nav {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px;
+        margin-top: 34px;
+      }
+      @media (min-width: 700px) { .nav { grid-template-columns: repeat(3, 1fr); } }
+      .nav a {
+        position: relative;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 84px; padding: 20px 14px 16px;
+        background: var(--paper); color: var(--ink);
+        border-radius: 6px;
+        box-shadow: 0 8px 18px rgba(74,45,16,.30);
+        text-decoration: none; text-align: center;
+        font-size: 20px; font-weight: 700; line-height: 1.3;
+      }
+      .nav a:active { transform: scale(.985); }
+      .nav .pin-dot { width: 19px; height: 19px; top: -9px; }
+      a:focus-visible, button:focus-visible {
+        outline: 4px solid var(--gold-bar); outline-offset: 3px;
+      }
+
+      /* ---------- Cada lugar do quadro ---------- */
+      section.bloco { margin-top: 52px; scroll-margin-top: 16px; }
+      .bloco-head {
+        position: relative;
+        background: var(--petrol-deep); color: #fff;
+        border-radius: 14px; padding: 22px 26px; text-align: center;
+        box-shadow: 0 10px 22px rgba(74,45,16,.35);
+      }
+      .bloco-head .mes {
+        font-size: 18px; font-weight: 700; letter-spacing: .06em;
+        text-transform: uppercase; color: #e9cf8a; margin: 0 0 6px;
+      }
+      h2 { font-size: clamp(28px, 6vw, 38px); line-height: 1.18; margin: 0; font-weight: 700; }
+      .top-link {
+        display: inline-block;
+        background: var(--paper); color: var(--petrol-deep);
+        font-size: 18px; font-weight: 700; text-decoration: none;
+        padding: 10px 22px; border-radius: 999px; margin-top: 30px;
+        box-shadow: 0 6px 14px rgba(74,45,16,.28);
+      }
+
+      /* ---------- Folha original dentro do padrão ----------
+         A folha exibida é a imagem original enviada. O padrão entra ao
+         redor dela: mesma borda dupla (azul-petróleo e dourado), mesma
+         faixa de cabeçalho com título e data, mesmo alfinete e mesma
+         etiqueta embaixo, com o nome e a data da folha. */
+      /* Uma folha por vez, grande e centralizada, em todos os lugares do
+         quadro — no PC igual à folha única dos Discursos públicos, sem
+         duas folhas lado a lado em alguns lugares e uma só em outros. */
+      .folhas {
+        display: grid; grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 38px;
+        margin-top: 38px;
+      }
+      .folha {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        min-width: 0;
+        background: var(--fp-paper);
+        color: var(--fp-ink);
+        border: 3px solid var(--fp-band);
+        border-radius: 8px;
+        box-shadow: inset 0 0 0 2px var(--fp-paper), inset 0 0 0 4px var(--fp-gold),
+                    0 14px 28px rgba(74, 45, 16, .34), 0 2px 5px rgba(74, 45, 16, .25);
+        padding: 12px;
+      }
+      .folha-head {
+        background: var(--fp-band);
+        color: #fff;
+        border-radius: 5px;
+        text-align: center;
+        padding: 16px 14px 13px;
+      }
+      .folha-cong {
+        margin: 0 0 5px;
+        font-size: 13.5px; font-weight: 700; letter-spacing: .07em;
+        text-transform: uppercase; color: #e9cf8a;
+      }
+      .folha-head h3 {
+        margin: 0; font-size: 26px; line-height: 1.22; font-weight: 700;
+        overflow-wrap: break-word;
+      }
+      .folha-sub { margin: 6px 0 0; font-size: 16.5px; color: #dcebee; }
+      .folha-rule { width: 60px; height: 3px; border-radius: 2px; background: var(--fp-gold); margin: 11px auto 0; }
+
+      /* A folha em si: tocar abre em tela cheia com zoom */
+      .folha-abrir {
+        display: block; width: 100%;
+        margin: 12px 0 0; padding: 0;
+        background: none; border: 0;
+        font: inherit; color: inherit; text-align: left;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .folha-abrir img {
+        display: block; width: 100%; height: auto;
+        background: #fff;
+        border: 1px solid var(--fp-line);
+        border-radius: 3px;
+        box-shadow: 0 2px 8px rgba(28, 43, 46, .14);
+      }
+      .folha-abrir:active img { box-shadow: 0 1px 4px rgba(28, 43, 46, .20); }
+
+      /* Etiqueta embaixo da folha: nome, data e o convite para ampliar */
+      .etiqueta {
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 8px 14px;
+        margin-top: 12px;
+        background: var(--fp-tint);
+        border-top: 3px solid var(--fp-gold);
+        border-radius: 0 0 5px 5px;
+        padding: 12px 14px;
+      }
+      .etiqueta .et-nome {
+        display: block; font-size: 18px; font-weight: 700; line-height: 1.3;
+        color: var(--fp-band); overflow-wrap: break-word;
+      }
+      .etiqueta .et-data {
+        display: block; font-size: 15.5px; line-height: 1.35; color: var(--fp-muted);
+      }
+      .etiqueta .et-ampliar {
+        flex: 0 0 auto;
+        background: var(--fp-band); color: #fff;
+        border: 2px solid var(--fp-gold); border-radius: 999px;
+        padding: 7px 16px;
+        font-size: 16px; font-weight: 700; line-height: 1.25;
+        white-space: nowrap;
+      }
+      .folha-abrir:active .et-ampliar { background: var(--fp-band-2); }
+
+      /* ---------- Rodapé ---------- */
+      footer { text-align: center; padding: 52px 18px 8px; color: var(--foot-ink); }
+      .foot-rule { width: 72px; height: 4px; border-radius: 2px; background: var(--gold-bar); margin: 0 auto 20px; }
+      footer p { margin: 0 auto; max-width: 640px; font-size: 20px; line-height: 1.6; }
+      footer .cong-foot { font-weight: 700; color: var(--foot-strong); margin-bottom: 8px; font-size: 21px; }
+
+      @media (max-width: 699px) {
+        .wrap { margin: 8px; padding: 26px 14px 38px; border-width: 9px; border-radius: 22px; }
+        .hero { padding: 28px 20px 26px; }
+        .nav { gap: 20px 12px; }
+        .nav a { min-height: 78px; font-size: 18px; padding: 18px 10px 14px; }
+        .bloco-head { padding: 20px 16px; }
+        .folha { padding: 9px; }
+        .folha-head h3 { font-size: 23px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .hero, .aviso { transform: none; }
+      }
+
+      /* ---------- Folha ampliada (tela cheia com zoom) ----------
+         A folha ocupa a tela toda: os controles flutuam sobre ela e
+         somem sozinhos. A imagem é sempre a original em resolução
+         cheia, e o zoom redimensiona a imagem de verdade (não só
+         estica o desenho), para cada parte ficar nítida ao ler. */
+      .lb {
+        position: fixed; inset: 0; z-index: 50;
+        display: none;
+        background: #120d08;
+        color: #fff;
+      }
+      .lb.open { display: block; }
+      .lb-top {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+        display: flex; align-items: center; gap: 14px;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 26px;
+        background: linear-gradient(rgba(10,7,4,.88), rgba(10,7,4,0));
+        transition: opacity .4s ease;
+      }
+      .lb-caption { flex: 1 1 auto; min-width: 0; }
+      .lb-caption .lb-title {
+        margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3;
+      }
+      .lb-caption .lb-count { margin: 2px 0 0; font-size: 15px; color: #d8cbb2; }
+      .lb-btn {
+        flex: 0 0 auto;
+        min-width: 56px; min-height: 56px;
+        padding: 10px 16px;
+        border: 2px solid rgba(255,255,255,.55);
+        border-radius: 14px;
+        background: rgba(255,255,255,.10); color: #fff;
+        font: inherit; font-size: 19px; font-weight: 700; line-height: 1.2;
+        cursor: pointer;
+      }
+      .lb-btn:active { background: rgba(255,255,255,.24); }
+      .lb-btn[disabled] { opacity: .35; cursor: default; }
+      .lb-stage {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+        touch-action: none;
+        cursor: zoom-in;
+      }
+      .lb-stage.zoomed { cursor: grab; }
+      .lb-stage.dragging { cursor: grabbing; }
+      .lb-stage img {
+        flex: 0 0 auto;
+        height: auto;
+        background: #fff;
+        box-shadow: 0 16px 44px rgba(0,0,0,.55);
+        user-select: none; -webkit-user-select: none;
+        -webkit-user-drag: none;
+      }
+      .lb-loading {
+        position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%);
+        z-index: 2; margin: 0; white-space: nowrap;
+        background: rgba(10,7,4,.82); color: #f3e7cf;
+        font-size: 16px; font-weight: 700;
+        padding: 9px 18px; border-radius: 999px;
+        display: none;
+      }
+      .lb.loading .lb-loading { display: block; }
+      .lb-bottom {
+        position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+        padding: 30px 14px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: linear-gradient(rgba(10,7,4,0), rgba(10,7,4,.88));
+        transition: opacity .4s ease;
+      }
+      .lb-controls {
+        display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+        gap: 10px;
+      }
+      .lb.chrome-hidden .lb-top, .lb.chrome-hidden .lb-bottom {
+        opacity: 0; pointer-events: none;
+      }
+      .lb-zoom-label { min-width: 74px; text-align: center; font-size: 17px; font-weight: 700; }
+      .lb-hint {
+        margin: 10px 0 0;
+        text-align: center; font-size: 15px; color: #d8cbb2;
+      }
+
+      /* ---------- Botão do modo TV ---------- */
+      .tv-launch { margin-top: 26px; text-align: center; }
+      .tv-launch button {
+        display: inline-flex; align-items: center; gap: 12px;
+        min-height: 68px; padding: 16px 34px;
+        background: var(--petrol-deep); color: #fff;
+        border: 3px solid var(--gold-bar); border-radius: 999px;
+        box-shadow: 0 12px 26px rgba(74,45,16,.38);
+        font: inherit; font-size: 22px; font-weight: 700; line-height: 1.25;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .tv-launch button:active { transform: scale(.985); }
+      .tv-launch .tv-play {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: var(--gold-bar); color: #fff; font-size: 18px; flex: 0 0 auto;
+      }
+      .tv-launch p {
+        margin: 12px auto 0; max-width: 620px;
+        font-size: 17px; line-height: 1.45; color: #4a3319;
+        background: rgba(255, 253, 246, .72); border-radius: 8px; padding: 8px 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .tv-launch p { color: #ecdfc6; background: rgba(23, 19, 16, .55); }
+      }
+      .tv-launch code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; }
+
+      /* ---------- Modo TV: slides em tela cheia para o Salão ----------
+         Mesmo link com ?tv=1 no final abre direto aqui. A folha A4
+         domina a tela: quase toda a altura, exatamente centralizada e
+         sempre do mesmo tamanho, com o título da seção grande no
+         canto, abaixo do reloginho, sem sumir. OK/Enter (ou clicar na
+         folha) amplia em metades: metade de cima, metade de baixo,
+         folha inteira. As imagens de assets/tv/ são as versões
+         grandes e nítidas, normalizadas no padrão A4 único
+         (2100×2970, conteúdo centralizado com a mesma margem). */
+      .tv {
+        position: fixed; inset: 0; z-index: 60;
+        display: none;
+        background:
+          radial-gradient(rgba(255, 242, 214, .07) 1.2px, transparent 1.3px),
+          linear-gradient(150deg, #123a42, #0d2b31 62%, #0a2227);
+        background-size: 26px 26px, 100% 100%;
+        color: #fff;
+        overflow: hidden;
+      }
+      .tv.open { display: block; }
+      .tv.controls-hidden { cursor: none; }
+
+      /* A folha: papel A4 de verdade (proporção exata 210:297, a medida
+         mundial da folha: 21 × 29,7 cm), sempre no mesmo tamanho e
+         exatamente no centro da tela — centro horizontal e vertical —
+         em todas as folhas. As imagens de assets/tv/ já vêm
+         normalizadas nesse mesmo padrão (papel 2100×2970, conteúdo
+         recortado nas bordas reais e centralizado com a mesma margem),
+         então nenhuma folha fica "subida", "descida" ou torta em
+         relação às outras. */
+      .tv-main { position: absolute; inset: 0; }
+      .tv-figure {
+        position: absolute; inset: 0; margin: 0;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+        cursor: zoom-in;
+      }
+      .tv-paper {
+        width: min(calc(96dvh * 210 / 297), 98vw);
+        height: min(96dvh, calc(98vw * 297 / 210));
+        aspect-ratio: 210 / 297;
+        flex: 0 0 auto;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+        background: #fff; border: 3px solid var(--gold-bar); border-radius: 6px;
+        box-shadow: 0 26px 60px rgba(0,0,0,.55);
+        transition: transform .5s ease;
+        will-change: transform;
+      }
+      /* Folha deitada (aviso das assembleias): A4 virado, 297:210 */
+      .tv-paper.landscape {
+        width: min(calc(96dvh * 297 / 210), 98vw);
+        height: min(96dvh, calc(98vw * 210 / 297));
+        aspect-ratio: 297 / 210;
+      }
+      .tv-paper img {
+        display: block;
+        width: 100%; height: 100%;
+        object-fit: contain;
+        object-position: center center;
+        background: #fff;
+        image-rendering: auto;
+      }
+      /* Zoom em metades: a folha dobra de tamanho e mostra a metade
+         de cima ou a de baixo ocupando a tela (escala calculada no JS
+         para nunca cortar as laterais). */
+      .tv.zoom-top .tv-figure, .tv.zoom-bottom .tv-figure { cursor: zoom-out; }
+      .tv.zoom-top .tv-paper { transform-origin: 50% 0; }
+      .tv.zoom-bottom .tv-paper { transform-origin: 50% 100%; }
+      .tv-zoom-badge {
+        position: absolute; top: calc(2.2vh + 54px); right: 2vw; z-index: 5;
+        margin: 0; display: none;
+        background: rgba(13, 43, 49, .88); color: #e9cf8a;
+        border: 2px solid rgba(233, 207, 138, .6); border-radius: 999px;
+        padding: 8px 20px;
+        font-size: clamp(16px, 1.6vw, 24px); font-weight: 700; line-height: 1.25;
+      }
+      .tv.zoom-top .tv-zoom-badge, .tv.zoom-bottom .tv-zoom-badge { display: block; }
+
+      /* Título da seção no canto, abaixo do reloginho: grande, legível
+         de longe e sempre visível enquanto a folha estiver na tela —
+         não some sozinho, nem com os controles escondidos, nem
+         ampliado. Na TV 16:9 ele cabe na faixa ao lado do papel A4
+         centralizado, sem cobrir a folha. */
+      .tv-info {
+        position: absolute; top: calc(2.2vh + clamp(68px, 9vh, 96px) + 14px); left: 2vw; z-index: 4;
+        max-width: min(26vw, 460px);
+        background: rgba(13, 43, 49, .92);
+        border: 2px solid rgba(233, 207, 138, .45); border-radius: 16px;
+        padding: 18px 22px;
+        pointer-events: none;
+      }
+      .tv-info .tv-secao {
+        margin: 0 0 7px; font-size: clamp(16px, 1.45vw, 22px); font-weight: 700;
+        letter-spacing: .07em; text-transform: uppercase; color: #e9cf8a; line-height: 1.3;
+      }
+      .tv-info h2 {
+        margin: 0; font-size: clamp(28px, 2.7vw, 44px); line-height: 1.15;
+        font-weight: 700; overflow-wrap: break-word;
+      }
+      .tv-info .tv-sub {
+        margin: 9px 0 0; font-size: clamp(18px, 1.75vw, 27px);
+        line-height: 1.35; color: #dcebee;
+      }
+      .tv-info .tv-rule { width: 72px; height: 4px; border-radius: 2px; background: var(--gold-bar); margin-top: 14px; }
+      /* Folha deitada (aviso das assembleias): o papel ocupa quase toda
+         a largura, sem faixa livre ao lado. O título vira uma faixa
+         compacta no topo, ao lado do reloginho, e essa folha desce um
+         pouco (mesma proporção A4, centralizada) para o título ficar
+         sempre visível sem cobrir o conteúdo nem os controles. */
+      .tv.is-landscape .tv-figure { padding-top: 11vh; }
+      .tv.is-landscape .tv-paper {
+        width: min(calc(80dvh * 297 / 210), 98vw);
+        height: min(80dvh, calc(98vw * 210 / 297));
+      }
+      .tv.is-landscape .tv-info {
+        top: 2vh; left: calc(2vw + clamp(80px, 10vh, 108px));
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px;
+        max-width: min(68vw, 980px);
+        padding: 10px 18px;
+      }
+      .tv.is-landscape .tv-info .tv-secao { margin: 0; font-size: clamp(13px, 1.1vw, 17px); }
+      .tv.is-landscape .tv-info h2 { font-size: clamp(21px, 1.9vw, 32px); }
+      .tv.is-landscape .tv-info .tv-sub { margin: 0; font-size: clamp(15px, 1.35vw, 21px); }
+      .tv.is-landscape .tv-info .tv-rule { display: none; }
+      .tv-lugares { display: none; }
+
+      /* Congregação e contador: faixa estreita, some com os controles */
+      .tv-top {
+        position: absolute; right: 2vw; top: 2.2vh; z-index: 4; text-align: right;
+        display: flex; flex-direction: column; gap: 2px;
+        transition: opacity .45s ease;
+        pointer-events: none;
+        text-shadow: 0 2px 10px rgba(0,0,0,.7);
+      }
+      /* O nome da congregação já está no slide de abertura e no título
+         de cada folha; aqui fica só o contador, sem cobrir a folha. */
+      .tv-top .tv-cong { display: none; }
+      .tv-top .tv-count {
+        margin: 0; font-size: clamp(15px, 1.35vw, 21px); font-weight: 700; color: #bfe0e6;
+        font-variant-numeric: tabular-nums;
+        background: rgba(13, 43, 49, .88); border-radius: 999px; padding: 7px 18px;
+      }
+
+      /* Troca de folha: um respiro suave, sem distrair quem está lendo */
+      .tv-main { animation: none; }
+      .tv-main.troca { animation: tv-troca .55s ease both; }
+      @keyframes tv-troca {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      /* Slide de abertura: título grande no centro, sem folha */
+      .tv.is-title .tv-figure { display: none; }
+      .tv.is-title .tv-info {
+        top: 50%; left: 50%; transform: translate(-50%, -50%);
+        max-width: min(92vw, 1100px); width: max-content;
+        background: none; border: 0; padding: 0; text-align: center;
+      }
+      .tv.is-title .tv-info .tv-secao { font-size: clamp(17px, 1.8vw, 27px); margin-bottom: 14px; }
+      .tv.is-title .tv-info h2 { font-size: clamp(52px, 7.5vw, 118px); }
+      .tv.is-title .tv-info .tv-sub { margin-top: 20px; font-size: clamp(21px, 2.2vw, 34px); }
+      .tv.is-title .tv-info .tv-rule { margin: 30px auto 0; width: 96px; height: 5px; }
+      .tv.is-title .tv-lugares {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+        margin: 38px auto 0; max-width: 1100px; padding: 0; list-style: none;
+      }
+      .tv-lugares li {
+        font-size: clamp(17px, 1.7vw, 26px); font-weight: 700; line-height: 1.25;
+        color: #e3f0f2; border: 2px solid rgba(233, 207, 138, .55);
+        border-radius: 999px; padding: 10px 22px;
+      }
+
+      .tv-bottom { position: absolute; inset: auto 0 0 0; z-index: 6; }
+
+      /* Reloginho no canto superior esquerdo: o círculo dourado esvazia
+         e o número no meio conta os segundos que faltam para a próxima
+         folha. Pausado (espaço) ou lendo ampliado, o tempo para e o
+         sinal de pausa aparece. Fica sempre visível, mesmo com os
+         controles escondidos. */
+      .tv-clock {
+        position: absolute; top: 2.2vh; left: 2vw; z-index: 7;
+        width: clamp(68px, 9vh, 96px); aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(13, 43, 49, .88);
+        border: 2px solid rgba(233, 207, 138, .45);
+        box-shadow: 0 10px 26px rgba(0,0,0,.45);
+        pointer-events: none;
+      }
+      .tv-clock svg {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        transform: rotate(-90deg);
+      }
+      .tv-clock circle { fill: none; stroke-width: 7; }
+      .tv-clock-ring-bg { stroke: rgba(255,255,255,.16); }
+      .tv-clock-ring-fg {
+        stroke: #d9b45c; stroke-linecap: round;
+        stroke-dasharray: 263.9;
+        transition: stroke-dashoffset .2s linear;
+      }
+      .tv-clock.paused .tv-clock-ring-fg { stroke: #e9cf8a; }
+      .tv-clock-center {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+      .tv-clock-pause {
+        font-size: clamp(11px, 1.5vh, 15px); line-height: 1; height: 1em;
+        color: #e9cf8a; opacity: 0;
+      }
+      .tv-clock.paused .tv-clock-pause { opacity: 1; }
+      .tv-clock-sec {
+        font-size: clamp(26px, 4.2vh, 40px); font-weight: 700; line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+      }
+      .tv-controls {
+        position: absolute; left: 50%; bottom: calc(2.4vh + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%);
+        display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+        gap: 14px; width: max-content; max-width: 96vw;
+        transition: opacity .45s ease;
+      }
+      .tv-hint {
+        position: absolute; left: 50%; bottom: calc(2.4vh + 84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%);
+        margin: 0; width: max-content; max-width: 96vw; text-align: center;
+        font-size: clamp(15px, 1.3vw, 20px); color: #dcebee;
+        background: rgba(13, 43, 49, .82); border-radius: 999px; padding: 7px 20px;
+        transition: opacity .45s ease;
+        pointer-events: none;
+      }
+      .tv.controls-hidden .tv-controls, .tv.controls-hidden .tv-hint,
+      .tv.controls-hidden .tv-top { opacity: 0; pointer-events: none; }
+      .tv-btn {
+        min-width: 64px; min-height: 64px; padding: 12px 26px;
+        border: 2px solid rgba(255,255,255,.55); border-radius: 16px;
+        background: rgba(13, 43, 49, .88); color: #fff;
+        font: inherit; font-size: clamp(18px, 1.6vw, 24px); font-weight: 700; line-height: 1.2;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .tv-btn:active, .tv-btn:focus-visible { background: rgba(31, 90, 102, .95); }
+      .tv-btn.tv-pause { background: var(--gold-bar); border-color: #e9cf8a; min-width: 150px; }
+
+      /* Celular em pé com ?tv=1: folha na largura toda, título em cima */
+      @media (max-aspect-ratio: 1/1) {
+        .tv-clock { width: 62px; }
+        .tv-clock-sec { font-size: 24px; }
+        .tv-info { max-width: 76vw; padding: 12px 16px; }
+        .tv-info h2 { font-size: clamp(22px, 6vw, 32px); }
+        .tv-info .tv-sub { font-size: 16px; }
+        .tv-info .tv-secao { font-size: 13px; }
+        .tv-top { display: none; }
+        .tv.is-title .tv-info h2 { font-size: clamp(38px, 11vw, 54px); }
+        .tv.is-title .tv-secao { font-size: 15px; }
+        .tv-lugares { margin-top: 16px; gap: 6px; }
+        .tv-lugares li { font-size: 13.5px; padding: 5px 11px; }
+        .tv-btn { min-height: 46px; padding: 8px 15px; font-size: 16.5px; }
+        .tv-hint { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tv-main.troca { animation: none; }
+        .tv-paper, .tv-clock-ring-fg { transition: none; }
+        .tv-info, .tv-top, .tv-controls, .tv-hint { transition: none; }
+      }
+
+      /* ---------- Widget ---------- */
+      .widget { display: none; }
+      html[data-hatch-view="widget"] .wrap { display: none; }
+      html[data-hatch-view="widget"] body { padding: 0; }
+      html[data-hatch-view="widget"] .widget {
+        display: flex; flex-direction: column; justify-content: center;
+        height: 100dvh; padding: 16px 12px 12px;
+        font-size: 14px; line-height: 1.35; color: var(--ink); overflow: hidden;
+      }
+      .widget .w-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a6d1f; margin: 0 12px 4px; }
+      .widget .w-title { font-size: 18px; line-height: 1.25; font-weight: 700; margin: 0 12px 4px; color: #1c2b2e; }
+      .widget .w-sub { font-size: 13px; color: #4d6064; margin: 0 12px; }
+      @media (prefers-color-scheme: dark) {
+        .widget .w-tag { color: #e9cf8a; }
+        .widget .w-title { color: #f2f7f7; }
+        .widget .w-sub { color: #c3d2d4; }
+      }
+      html[data-hatch-size="small"] .w-extra,
+      html[data-hatch-size="watch"] .w-extra,
+      html[data-hatch-size="watch_round"] .w-extra { display: none; }
+      html[data-hatch-size="large"] .widget .w-title { font-size: 26px; }
+      html[data-hatch-size="large"] .widget .w-sub { font-size: 16px; }
+      html[data-hatch-size="watch"] .widget, html[data-hatch-size="watch_round"] .widget {
+        background: #000; color: #fff; text-align: center; padding: 24px;
+      }
+      html[data-hatch-size="watch"] .w-sub, html[data-hatch-size="watch_round"] .w-sub { color: #ccc; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap" id="topo">
+      <header class="hero">
+        <span class="pin-dot" aria-hidden="true"></span>
+        <p class="cong">Congregação Jardim América · Rio Claro SP</p>
+        <h1>Quadro de Anúncios</h1>
+        <p class="sub">As folhas do quadro, afixadas aqui do mesmo jeito que no Salão. <strong>Salve este link:</strong> ele é sempre o mesmo, e as novidades aparecem aqui.</p>
+        <div class="hero-rule" aria-hidden="true"></div>
+      </header>
+
+      <p class="aviso">
+        <span class="pin-dot" aria-hidden="true"></span>
+        Quadro atualizado em <strong>18 de dezembro de 2026</strong>, com as folhas novas de dezembro e janeiro, do jeitinho que estão no quadro do Salão. <strong>Toque numa folha</strong> para vê-la grande, em tela cheia com zoom.
+      </p>
+
+      <div class="tv-launch">
+        <button type="button" id="tv-open">
+          <span class="tv-play" aria-hidden="true">▶</span>
+          Assistir como slides — modo TV
+        </button>
+        <p>As folhas trocam sozinhas, uma por vez, em tela cheia. Na TV do Salão, salve este mesmo link com <code>?tv=1</code> no final: ele já abre girando, sem precisar tocar em nada.</p>
+      </div>
+
+      <nav class="nav" aria-label="Lugares do quadro">
+        <a href="#eventos"><span class="pin-dot" aria-hidden="true"></span>Próximos eventos</a>
+        <a href="#reuniao"><span class="pin-dot" aria-hidden="true"></span>Reunião do meio de semana</a>
+        <a href="#discursos"><span class="pin-dot" aria-hidden="true"></span>Discursos públicos</a>
+        <a href="#campo"><span class="pin-dot" aria-hidden="true"></span>Serviço de campo</a>
+        <a href="#designacoes"><span class="pin-dot" aria-hidden="true"></span>Designações mecânicas</a>
+        <a href="#limpeza"><span class="pin-dot" aria-hidden="true"></span>Limpeza do Salão</a>
+        <a href="#anuncios"><span class="pin-dot" aria-hidden="true"></span>Anúncios e lembretes</a>
+        <a href="#cidades"><span class="pin-dot" aria-hidden="true"></span>Cidades com grande necessidade</a>
+        <a href="#territorios"><span class="pin-dot" aria-hidden="true"></span>Territórios</a>
+      </nav>
+
+      <!-- ================= PRÓXIMOS EVENTOS ================= -->
+      <section class="bloco" id="eventos" aria-labelledby="eventos-titulo">
+        <div class="bloco-head">
+          <p class="mes">Anote na agenda</p>
+          <h2 id="eventos-titulo">Próximos eventos</h2>
+        </div>
+        <div class="folhas" data-count="2">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Próximas assembleias de circuito</h3>
+              <p class="folha-sub">20/12/2026 e 17/04/2027 · Cosmópolis, SP</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/aviso-assembleias.jpg" data-tv="assets/tv/aviso-assembleias.jpg" data-thumb="assets/mini/aviso-assembleias.jpg" data-caption="Próximas assembleias de circuito — 20/12/2026 e 17/04/2027" data-alt="Folha A4 original: Aviso sobre as próximas assembleias de circuito — 20/12/2026 e 17/04/2027, Salão de Assembleias de Cosmópolis, SP" aria-label="Ampliar a folha: Próximas assembleias de circuito, 20/12/2026 e 17/04/2027">
+              <img src="assets/mini/aviso-assembleias.jpg" srcset="assets/mini/aviso-assembleias.jpg 640w, assets/aviso-assembleias.jpg 897w" sizes="(min-width: 700px) 570px, 92vw" width="897" height="525" loading="lazy" decoding="async" alt="Folha A4 original: Aviso sobre as próximas assembleias de circuito — 20/12/2026 e 17/04/2027, Salão de Assembleias de Cosmópolis, SP" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Próximas assembleias de circuito</span><span class="et-data">20/12/2026 e 17/04/2027 · Cosmópolis, SP</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Congresso 2027 — carta de designação</h3>
+              <p class="folha-sub">13 a 15 de agosto de 2027 · Cosmópolis, SP</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/carta-congresso-2027.jpg" data-tv="assets/tv/carta-congresso-2027.jpg" data-thumb="assets/mini/carta-congresso-2027.jpg" data-caption="Congresso 2027 — carta de designação, 13 a 15/08/2027" data-alt="Folha A4 original: carta da ATCJ com a designação do congresso de 2027, de 13 a 15 de agosto de 2027, em Cosmópolis, SP" aria-label="Ampliar a folha: Congresso 2027, carta de designação, 13 a 15 de agosto de 2027">
+              <img src="assets/mini/carta-congresso-2027.jpg" srcset="assets/mini/carta-congresso-2027.jpg 640w, assets/carta-congresso-2027.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: carta da ATCJ com a designação do congresso de 2027, de 13 a 15 de agosto de 2027, em Cosmópolis, SP" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Congresso 2027 — carta de designação</span><span class="et-data">13 a 15 de agosto de 2027 · Cosmópolis, SP</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= REUNIÃO DO MEIO DE SEMANA ================= -->
+      <section class="bloco" id="reuniao" aria-labelledby="reuniao-titulo">
+        <div class="bloco-head">
+          <p class="mes">Novembro de 2026 · Segundas-feiras</p>
+          <h2 id="reuniao-titulo">Reunião do meio de semana</h2>
+        </div>
+        <div class="folhas" data-count="2">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Reunião do meio de semana</h3>
+              <p class="folha-sub">16 e 23 de novembro de 2026</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-reuniao-16-e-23.jpg" data-tv="assets/tv/folha-reuniao-16-e-23.jpg" data-thumb="assets/mini/folha-reuniao-16-e-23.jpg" data-caption="Reunião do meio de semana — 16 e 23/11/2026" data-alt="Folha A4 original: programação da reunião do meio de semana de 16 e 23 de novembro de 2026" aria-label="Ampliar a folha: Reunião do meio de semana, 16 e 23 de novembro de 2026">
+              <img src="assets/mini/folha-reuniao-16-e-23.jpg" srcset="assets/mini/folha-reuniao-16-e-23.jpg 640w, assets/folha-reuniao-16-e-23.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: programação da reunião do meio de semana de 16 e 23 de novembro de 2026" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Reunião do meio de semana</span><span class="et-data">16 e 23 de novembro de 2026</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Reunião do meio de semana</h3>
+              <p class="folha-sub">30 de novembro de 2026</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-reuniao-30.jpg" data-tv="assets/tv/folha-reuniao-30.jpg" data-thumb="assets/mini/folha-reuniao-30.jpg" data-caption="Reunião do meio de semana — 30/11/2026" data-alt="Folha A4 original: programação da reunião do meio de semana de 30 de novembro de 2026" aria-label="Ampliar a folha: Reunião do meio de semana, 30 de novembro de 2026">
+              <img src="assets/mini/folha-reuniao-30.jpg" srcset="assets/mini/folha-reuniao-30.jpg 640w, assets/folha-reuniao-30.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: programação da reunião do meio de semana de 30 de novembro de 2026" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Reunião do meio de semana</span><span class="et-data">30 de novembro de 2026</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= DISCURSOS PÚBLICOS ================= -->
+      <section class="bloco" id="discursos" aria-labelledby="discursos-titulo">
+        <div class="bloco-head">
+          <p class="mes">Dezembro de 2026 a janeiro de 2027</p>
+          <h2 id="discursos-titulo">Discursos públicos</h2>
+        </div>
+        <div class="folhas" data-count="1">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Discursos públicos</h3>
+              <p class="folha-sub">12 de dezembro de 2026 a 31 de janeiro de 2027 · e saída de oradores</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-discursos-dezembro.png" data-tv="assets/tv/folha-discursos-dezembro.jpg" data-thumb="assets/mini/folha-discursos-dezembro.jpg" data-caption="Discursos públicos — dezembro de 2026 a janeiro de 2027" data-alt="Folha A4 original: discursos públicos de 12 de dezembro de 2026 a 31 de janeiro de 2027 e saída de oradores" aria-label="Ampliar a folha: Discursos públicos, 12 de dezembro de 2026 a 31 de janeiro de 2027">
+              <img src="assets/mini/folha-discursos-dezembro.jpg" srcset="assets/mini/folha-discursos-dezembro.jpg 640w, assets/folha-discursos-dezembro.png 1654w" sizes="(min-width: 700px) 570px, 92vw" width="1654" height="2339" loading="lazy" decoding="async" alt="Folha A4 original: discursos públicos de 12 de dezembro de 2026 a 31 de janeiro de 2027 e saída de oradores" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Discursos públicos</span><span class="et-data">12 de dezembro de 2026 a 31 de janeiro de 2027 · e saída de oradores</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= SERVIÇO DE CAMPO ================= -->
+      <section class="bloco" id="campo" aria-labelledby="campo-titulo">
+        <div class="bloco-head">
+          <p class="mes">Designações e campanha</p>
+          <h2 id="campo-titulo">Serviço de campo</h2>
+        </div>
+        <div class="folhas" data-count="2">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Designações para dirigir o campo</h3>
+              <p class="folha-sub">Agosto a dezembro de 2026 · sábado, rural e saídas</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-campo.jpg" data-tv="assets/tv/folha-campo.jpg" data-thumb="assets/mini/folha-campo.jpg" data-caption="Designações para dirigir o campo" data-alt="Folha A4 original: designações para dirigir o campo — sábado de manhã, rural e saídas de campo" aria-label="Ampliar a folha: Designações para dirigir o campo, agosto a dezembro de 2026">
+              <img src="assets/mini/folha-campo.jpg" srcset="assets/mini/folha-campo.jpg 640w, assets/folha-campo.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: designações para dirigir o campo — sábado de manhã, rural e saídas de campo" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Designações para dirigir o campo</span><span class="et-data">Agosto a dezembro de 2026 · sábado, rural e saídas</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Campanha Despertai!</h3>
+              <p class="folha-sub">Novembro e dezembro de 2026 · “O que fazer se me sinto sozinho?”</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-campanha-despertai.jpg" data-tv="assets/tv/folha-campanha-despertai.jpg" data-thumb="assets/mini/folha-campanha-despertai.jpg" data-caption="Campanha Despertai! — novembro de 2026" data-alt="Folha A4 original: campanha de novembro e dezembro da revista Despertai!, com as atividades de novembro de 2026" aria-label="Ampliar a folha: Campanha Despertai!, novembro e dezembro de 2026">
+              <img src="assets/mini/folha-campanha-despertai.jpg" srcset="assets/mini/folha-campanha-despertai.jpg 640w, assets/folha-campanha-despertai.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: campanha de novembro e dezembro da revista Despertai!, com as atividades de novembro de 2026" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Campanha Despertai!</span><span class="et-data">Novembro e dezembro de 2026</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= DESIGNAÇÕES MECÂNICAS ================= -->
+      <section class="bloco" id="designacoes" aria-labelledby="designacoes-titulo">
+        <div class="bloco-head">
+          <p class="mes">Dezembro de 2026</p>
+          <h2 id="designacoes-titulo">Designações mecânicas</h2>
+        </div>
+        <div class="folhas" data-count="1">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Escala de designações mecânicas</h3>
+              <p class="folha-sub">Dezembro de 2026</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-designacoes-dezembro.png" data-tv="assets/tv/folha-designacoes-dezembro.jpg" data-thumb="assets/mini/folha-designacoes-dezembro.jpg" data-caption="Escala de designações mecânicas — dezembro de 2026" data-alt="Folha A4 original: escala de designações mecânicas da Congregação Jardim América, dezembro de 2026" aria-label="Ampliar a folha: Escala de designações mecânicas, dezembro de 2026">
+              <img src="assets/mini/folha-designacoes-dezembro.jpg" srcset="assets/mini/folha-designacoes-dezembro.jpg 640w, assets/folha-designacoes-dezembro.png 1654w" sizes="(min-width: 700px) 570px, 92vw" width="1654" height="2339" loading="lazy" decoding="async" alt="Folha A4 original: escala de designações mecânicas da Congregação Jardim América, dezembro de 2026" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Escala de designações mecânicas</span><span class="et-data">Dezembro de 2026</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= LIMPEZA DO SALÃO ================= -->
+      <section class="bloco" id="limpeza" aria-labelledby="limpeza-titulo">
+        <div class="bloco-head">
+          <p class="mes">Dezembro de 2026 e janeiro de 2027</p>
+          <h2 id="limpeza-titulo">Limpeza do Salão</h2>
+        </div>
+        <div class="folhas" data-count="2">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Escala de limpeza congregacional</h3>
+              <p class="folha-sub">Dezembro de 2026 e janeiro de 2027</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-limpeza-dezembro-janeiro.jpg" data-tv="assets/tv/folha-limpeza-dezembro-janeiro.jpg" data-thumb="assets/mini/folha-limpeza-dezembro-janeiro.jpg" data-caption="Escala de limpeza congregacional — dezembro de 2026 e janeiro de 2027" data-alt="Folha A4 original: escala de limpeza congregacional de dezembro de 2026 e janeiro de 2027, por grupos" aria-label="Ampliar a folha: Escala de limpeza congregacional, dezembro de 2026 e janeiro de 2027">
+              <img src="assets/mini/folha-limpeza-dezembro-janeiro.jpg" srcset="assets/mini/folha-limpeza-dezembro-janeiro.jpg 640w, assets/folha-limpeza-dezembro-janeiro.jpg 1051w" sizes="(min-width: 700px) 570px, 92vw" width="1051" height="1352" loading="lazy" decoding="async" alt="Folha A4 original: escala de limpeza congregacional de dezembro de 2026 e janeiro de 2027, por grupos" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Escala de limpeza congregacional</span><span class="et-data">Dezembro de 2026 e janeiro de 2027</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Limpeza semanal e trimestral</h3>
+              <p class="folha-sub">2026 · rodízio entre as congregações</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-limpeza-anual.jpg" data-tv="assets/tv/folha-limpeza-anual.jpg" data-thumb="assets/mini/folha-limpeza-anual.jpg" data-caption="Limpeza semanal e trimestral — 2026" data-alt="Folha A4 original: limpeza semanal e trimestral de 2026, rodízio entre as congregações" aria-label="Ampliar a folha: Limpeza semanal e trimestral, 2026">
+              <img src="assets/mini/folha-limpeza-anual.jpg" srcset="assets/mini/folha-limpeza-anual.jpg 640w, assets/folha-limpeza-anual.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: limpeza semanal e trimestral de 2026, rodízio entre as congregações" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Limpeza semanal e trimestral</span><span class="et-data">2026 · rodízio entre as congregações</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= ANÚNCIOS E LEMBRETES ================= -->
+      <section class="bloco" id="anuncios" aria-labelledby="anuncios-titulo">
+        <div class="bloco-head">
+          <p class="mes">Novembro de 2026 · Duas páginas</p>
+          <h2 id="anuncios-titulo">Anúncios e lembretes</h2>
+        </div>
+        <div class="folhas" data-count="2">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Anúncios e lembretes</h3>
+              <p class="folha-sub">Novembro de 2026 · página 1</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-anuncios-1.jpg" data-tv="assets/tv/folha-anuncios-1.jpg" data-thumb="assets/mini/folha-anuncios-1.jpg" data-caption="Anúncios e lembretes — novembro de 2026, página 1" data-alt="Folha A4 original: anúncios e lembretes de novembro de 2026, página 1" aria-label="Ampliar a folha: Anúncios e lembretes, novembro de 2026, página 1">
+              <img src="assets/mini/folha-anuncios-1.jpg" srcset="assets/mini/folha-anuncios-1.jpg 640w, assets/folha-anuncios-1.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: anúncios e lembretes de novembro de 2026, página 1" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Anúncios e lembretes</span><span class="et-data">Novembro de 2026 · página 1</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Anúncios e lembretes</h3>
+              <p class="folha-sub">Novembro de 2026 · página 2</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-anuncios-2.jpg" data-tv="assets/tv/folha-anuncios-2.jpg" data-thumb="assets/mini/folha-anuncios-2.jpg" data-caption="Anúncios e lembretes — novembro de 2026, página 2" data-alt="Folha A4 original: anúncios e lembretes de novembro de 2026, página 2" aria-label="Ampliar a folha: Anúncios e lembretes, novembro de 2026, página 2">
+              <img src="assets/mini/folha-anuncios-2.jpg" srcset="assets/mini/folha-anuncios-2.jpg 640w, assets/folha-anuncios-2.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: anúncios e lembretes de novembro de 2026, página 2" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Anúncios e lembretes</span><span class="et-data">Novembro de 2026 · página 2</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= CIDADES COM GRANDE NECESSIDADE ================= -->
+      <section class="bloco" id="cidades" aria-labelledby="cidades-titulo">
+        <div class="bloco-head">
+          <p class="mes">Atualizado em maio de 2026</p>
+          <h2 id="cidades-titulo">Cidades com grande necessidade</h2>
+        </div>
+        <div class="folhas" data-count="1">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Cidades com grande necessidade</h3>
+              <p class="folha-sub">Atualizado em maio de 2026</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-cidades.jpg" data-tv="assets/tv/folha-cidades.jpg" data-thumb="assets/mini/folha-cidades.jpg" data-caption="Cidades com grande necessidade — maio de 2026" data-alt="Folha A4 original: cidades com grande necessidade, lista por região, atualizado em maio de 2026" aria-label="Ampliar a folha: Cidades com grande necessidade, atualizado em maio de 2026">
+              <img src="assets/mini/folha-cidades.jpg" srcset="assets/mini/folha-cidades.jpg 640w, assets/folha-cidades.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: cidades com grande necessidade, lista por região, atualizado em maio de 2026" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Cidades com grande necessidade</span><span class="et-data">Atualizado em maio de 2026</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <!-- ================= TERRITÓRIOS ================= -->
+      <section class="bloco" id="territorios" aria-labelledby="territorios-titulo">
+        <div class="bloco-head">
+          <p class="mes">Lista de dezembro de 2025</p>
+          <h2 id="territorios-titulo">Territórios não designados e pouco trabalhados</h2>
+        </div>
+        <div class="folhas" data-count="1">
+
+          <article class="folha">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <header class="folha-head">
+              <p class="folha-cong">Congregação Jardim América · Rio Claro SP</p>
+              <h3>Lista de territórios não designados e pouco trabalhados</h3>
+              <p class="folha-sub">Dezembro de 2025</p>
+              <div class="folha-rule" aria-hidden="true"></div>
+            </header>
+            <button type="button" class="folha-abrir" data-full="assets/folha-territorios.jpg" data-tv="assets/tv/folha-territorios.jpg" data-thumb="assets/mini/folha-territorios.jpg" data-caption="Territórios não designados e pouco trabalhados — dezembro de 2025" data-alt="Folha A4 original: lista de territórios não designados e pouco trabalhados, dezembro de 2025" aria-label="Ampliar a folha: Lista de territórios não designados e pouco trabalhados, dezembro de 2025">
+              <img src="assets/mini/folha-territorios.jpg" srcset="assets/mini/folha-territorios.jpg 640w, assets/folha-territorios.jpg 898w" sizes="(min-width: 700px) 570px, 92vw" width="898" height="1125" loading="lazy" decoding="async" alt="Folha A4 original: lista de territórios não designados e pouco trabalhados, dezembro de 2025" />
+              <span class="etiqueta">
+                <span><span class="et-nome">Lista de territórios não designados e pouco trabalhados</span><span class="et-data">Dezembro de 2025</span></span>
+                <span class="et-ampliar">Toque para ampliar</span>
+              </span>
+            </button>
+          </article>
+
+        </div>
+        <a class="top-link" href="#topo">↑ Voltar ao início</a>
+      </section>
+
+      <footer>
+        <div class="foot-rule" aria-hidden="true"></div>
+        <p class="cong-foot">Congregação Jardim América — Rio Claro SP</p>
+        <p>Salve este link: ele é sempre o mesmo. Quando chegarem folhas novas, elas são trocadas aqui no quadro — sem precisar de novas postagens no grupo.</p>
+        <p style="margin-top:10px">Atualizado em 18 de dezembro de 2026.</p>
+      </footer>
+    </main>
+
+    <!-- Folha ampliada em tela cheia -->
+    <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden tabindex="-1">
+      <div class="lb-top">
+        <div class="lb-caption">
+          <p class="lb-title" id="lb-title"></p>
+          <p class="lb-count" id="lb-count"></p>
+        </div>
+        <button type="button" class="lb-btn" id="lb-close" aria-label="Fechar folha">✕ Fechar</button>
+      </div>
+      <div class="lb-stage" id="lb-stage">
+        <img id="lb-img" alt="" draggable="false" />
+      </div>
+      <p class="lb-loading">Carregando a folha em resolução cheia…</p>
+      <div class="lb-bottom">
+        <div class="lb-controls">
+          <button type="button" class="lb-btn" id="lb-prev" aria-label="Folha anterior">← Anterior</button>
+          <button type="button" class="lb-btn" id="lb-zoom-out" aria-label="Diminuir zoom">−</button>
+          <span class="lb-zoom-label" id="lb-zoom-label">100%</span>
+          <button type="button" class="lb-btn" id="lb-zoom-in" aria-label="Aumentar zoom">+</button>
+          <button type="button" class="lb-btn" id="lb-next" aria-label="Próxima folha">Próxima →</button>
+        </div>
+        <p class="lb-hint">Pinça ou toque duas vezes para ampliar · arraste para ler cada parte da folha</p>
+      </div>
+    </div>
+
+    <!-- Modo TV: slides das folhas para a TV do Salão (?tv=1) -->
+    <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden tabindex="-1">
+      <div class="tv-clock" id="tv-clock" aria-hidden="true">
+        <svg viewBox="0 0 96 96">
+          <circle class="tv-clock-ring-bg" cx="48" cy="48" r="42"></circle>
+          <circle class="tv-clock-ring-fg" id="tv-clock-ring" cx="48" cy="48" r="42"></circle>
+        </svg>
+        <div class="tv-clock-center">
+          <span class="tv-clock-pause">❚❚</span>
+          <span class="tv-clock-sec" id="tv-clock-sec">15</span>
+        </div>
+      </div>
+      <div class="tv-top">
+        <p class="tv-cong">Congregação Jardim América · Rio Claro SP</p>
+        <p class="tv-count" id="tv-count"></p>
+      </div>
+      <div class="tv-main" id="tv-main">
+        <div class="tv-info">
+          <p class="tv-secao" id="tv-secao"></p>
+          <h2 id="tv-title"></h2>
+          <p class="tv-sub" id="tv-sub"></p>
+          <div class="tv-rule" aria-hidden="true"></div>
+          <ul class="tv-lugares" id="tv-lugares" aria-hidden="true"></ul>
+        </div>
+        <figure class="tv-figure" id="tv-figure">
+          <div class="tv-paper" id="tv-paper">
+            <img id="tv-img" alt="" draggable="false" />
+          </div>
+        </figure>
+        <p class="tv-zoom-badge" id="tv-zoom-badge" aria-live="polite"></p>
+      </div>
+      <div class="tv-bottom">
+        <div class="tv-controls">
+          <button type="button" class="tv-btn" id="tv-prev" aria-label="Folha anterior">← Anterior</button>
+          <button type="button" class="tv-btn tv-pause" id="tv-pause" aria-label="Pausar os slides">❚❚ Pausar</button>
+          <button type="button" class="tv-btn" id="tv-zoom" aria-label="Ampliar a folha em metades">⊕ Ampliar</button>
+          <button type="button" class="tv-btn" id="tv-next" aria-label="Próxima folha">Próxima →</button>
+          <button type="button" class="tv-btn" id="tv-full" aria-label="Tela cheia">⛶ Tela cheia</button>
+          <button type="button" class="tv-btn" id="tv-exit" aria-label="Sair do modo TV">✕ Sair</button>
+        </div>
+        <p class="tv-hint">No controle remoto: OK amplia a folha (metade de cima, metade de baixo) · ↑ ↓ trocam a metade · ← → trocam a folha · espaço pausa</p>
+      </div>
+    </div>
+
+    <section class="widget" aria-label="Quadro de Anúncios — Congregação Jardim América, Rio Claro SP">
+      <p class="w-tag">Jardim América · Rio Claro SP</p>
+      <p class="w-title">Quadro de Anúncios</p>
+      <p class="w-sub">As folhas do quadro num link só<span class="w-extra"> — toque para ver</span></p>
+    </section>
+
+    <script>
+      /* ================= Folha ampliada: tela toda, resolução cheia =================
+         A imagem exibida é sempre a folha original, sem redução. O zoom
+         muda o tamanho real da imagem na página (e não só estica um
+         desenho já pronto), então o texto continua nítido em qualquer
+         ampliação. Pinça, toque duplo no ponto que quer ler, arrastar
+         para passear pela folha e deslizar para o lado troca de folha. */
+      (function () {
+        var lb = document.getElementById("lightbox");
+        var stage = document.getElementById("lb-stage");
+        var img = document.getElementById("lb-img");
+        var titleEl = document.getElementById("lb-title");
+        var countEl = document.getElementById("lb-count");
+        var zoomLabel = document.getElementById("lb-zoom-label");
+        var btnClose = document.getElementById("lb-close");
+        var btnPrev = document.getElementById("lb-prev");
+        var btnNext = document.getElementById("lb-next");
+        var btnIn = document.getElementById("lb-zoom-in");
+        var btnOut = document.getElementById("lb-zoom-out");
+        var MAX_SCALE = 6;
+
+        var group = [];
+        var index = 0;
+        var scale = 1, tx = 0, ty = 0;
+        var baseW = 0, baseH = 0;   // tamanho da folha cabendo na tela (zoom 100%)
+        var lastFocus = null;
+        var chromeTimer = null;
+
+        function fit() {
+          var item = group[index];
+          if (!item) return;
+          var sw = stage.clientWidth, sh = stage.clientHeight;
+          var k = Math.min(sw / item.w, sh / item.h);
+          baseW = Math.round(item.w * k);
+          baseH = Math.round(item.h * k);
+        }
+        function clampPan() {
+          var maxX = Math.max(0, (baseW * scale - stage.clientWidth) / 2);
+          var maxY = Math.max(0, (baseH * scale - stage.clientHeight) / 2);
+          tx = Math.min(maxX, Math.max(-maxX, tx));
+          ty = Math.min(maxY, Math.max(-maxY, ty));
+        }
+        function render() {
+          clampPan();
+          img.style.width = Math.round(baseW * scale) + "px";
+          img.style.transform = "translate(" + Math.round(tx) + "px," + Math.round(ty) + "px)";
+          zoomLabel.textContent = Math.round(scale * 100) + "%";
+          stage.classList.toggle("zoomed", scale > 1.01);
+          btnOut.disabled = scale <= 1.01;
+          btnIn.disabled = scale >= MAX_SCALE - 0.01;
+        }
+        /* Amplia mantendo parado o ponto sob o dedo/cursor. */
+        function setScale(next, focalX, focalY) {
+          next = Math.min(MAX_SCALE, Math.max(1, next));
+          if (focalX == null) {
+            focalX = stage.clientWidth / 2;
+            focalY = stage.clientHeight / 2;
+          }
+          var cx = focalX - stage.clientWidth / 2;
+          var cy = focalY - stage.clientHeight / 2;
+          var px = (cx - tx) / scale;
+          var py = (cy - ty) / scale;
+          scale = next;
+          tx = cx - px * scale;
+          ty = cy - py * scale;
+          if (scale === 1) { tx = 0; ty = 0; }
+          render();
+        }
+        function showChrome() {
+          lb.classList.remove("chrome-hidden");
+          clearTimeout(chromeTimer);
+          chromeTimer = setTimeout(function () {
+            if (lb.classList.contains("open")) {
+              lb.classList.add("chrome-hidden");
+              if (lb.contains(document.activeElement) && document.activeElement !== lb) {
+                lb.focus({ preventScroll: true });
+              }
+            }
+          }, 4000);
+        }
+        function preload(src) { var i = new Image(); i.src = src; }
+        function show() {
+          var item = group[index];
+          titleEl.textContent = item.caption;
+          countEl.textContent = group.length > 1
+            ? "Folha " + (index + 1) + " de " + group.length + " neste lugar do quadro"
+            : "Folha única neste lugar do quadro";
+          btnPrev.disabled = index <= 0;
+          btnNext.disabled = index >= group.length - 1;
+          scale = 1; tx = 0; ty = 0;
+          fit();
+          img.alt = item.alt;
+          lb.classList.add("loading");
+          img.onload = function () {
+            if (group[index] !== item) return;
+            item.w = img.naturalWidth || item.w;
+            item.h = img.naturalHeight || item.h;
+            lb.classList.remove("loading");
+            fit();
+            render();
+          };
+          /* Direto a original em resolução cheia — nada de miniatura borrada antes. */
+          img.src = item.full;
+          if (img.complete && img.naturalWidth) img.onload();
+          render();
+          showChrome();
+          if (group[index + 1]) preload(group[index + 1].full);
+          if (group[index - 1]) preload(group[index - 1].full);
+        }
+        function open(btn) {
+          var section = btn.closest("section.bloco");
+          var buttons = Array.prototype.slice.call(section.querySelectorAll(".folha-abrir"));
+          group = buttons.map(function (b) {
+            var thumbImg = b.querySelector("img");
+            return {
+              full: b.getAttribute("data-full"),
+              caption: b.getAttribute("data-caption"),
+              alt: b.getAttribute("data-alt"),
+              w: parseInt(thumbImg.getAttribute("width"), 10) || 898,
+              h: parseInt(thumbImg.getAttribute("height"), 10) || 1125
+            };
+          });
+          index = buttons.indexOf(btn);
+          lastFocus = btn;
+          lb.hidden = false;
+          lb.classList.add("open");
+          document.body.classList.add("lb-open");
+          show();
+          /* Tela cheia de verdade quando o aparelho permite. */
+          if (lb.requestFullscreen) {
+            var p = lb.requestFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          }
+          lb.focus({ preventScroll: true });
+        }
+        function close() {
+          lb.classList.remove("open", "chrome-hidden", "loading");
+          lb.hidden = true;
+          document.body.classList.remove("lb-open");
+          clearTimeout(chromeTimer);
+          img.removeAttribute("src");
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          }
+          if (lastFocus) lastFocus.focus({ preventScroll: true });
+        }
+        function step(dir) {
+          var next = index + dir;
+          if (next < 0 || next >= group.length) return;
+          index = next;
+          show();
+        }
+
+        document.querySelectorAll(".folha-abrir").forEach(function (btn) {
+          btn.addEventListener("click", function () { open(btn); });
+          /* Já busca a folha original ao encostar o dedo/mouse, para abrir nítida na hora. */
+          btn.addEventListener("pointerdown", function () { preload(btn.getAttribute("data-full")); }, { passive: true });
+        });
+        /* Com a página parada, busca as folhas originais aos poucos. */
+        function preloadAll() {
+          document.querySelectorAll(".folha-abrir").forEach(function (btn) {
+            preload(btn.getAttribute("data-full"));
+          });
+        }
+        if ("requestIdleCallback" in window) requestIdleCallback(preloadAll, { timeout: 4000 });
+        else setTimeout(preloadAll, 2500);
+
+        btnClose.addEventListener("click", close);
+        btnPrev.addEventListener("click", function () { step(-1); });
+        btnNext.addEventListener("click", function () { step(1); });
+        btnIn.addEventListener("click", function () { setScale(scale * 1.45); showChrome(); });
+        btnOut.addEventListener("click", function () { setScale(scale / 1.45); showChrome(); });
+        lb.addEventListener("pointermove", function (e) {
+          if (e.pointerType === "mouse") showChrome();
+        }, { passive: true });
+
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("open")) return;
+          showChrome();
+          if (e.key === "Escape") close();
+          else if (e.key === "ArrowLeft") step(-1);
+          else if (e.key === "ArrowRight") step(1);
+          else if (e.key === "+" || e.key === "=") setScale(scale * 1.45);
+          else if (e.key === "-") setScale(scale / 1.45);
+          else if (e.key === "Tab") {
+            var focusables = [btnClose, btnPrev, btnOut, btnIn, btnNext].filter(function (b) { return !b.disabled; });
+            var first = focusables[0], last = focusables[focusables.length - 1];
+            if (focusables.indexOf(document.activeElement) === -1) {
+              e.preventDefault(); (e.shiftKey ? last : first).focus();
+            }
+            else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+        window.addEventListener("resize", function () {
+          if (!lb.classList.contains("open")) return;
+          fit();
+          render();
+        });
+
+        /* Pinça amplia no ponto dos dedos; arrastar passeia pela folha
+           ampliada; toque duplo amplia onde tocou; deslizar para o
+           lado, sem zoom, troca de folha. */
+        var pointers = new Map();
+        var dragStart = null;
+        var pinchStart = null;
+        var lastTap = 0, lastTapX = 0, lastTapY = 0;
+
+        stage.addEventListener("pointerdown", function (e) {
+          stage.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          showChrome();
+          if (pointers.size === 1) {
+            dragStart = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false };
+          } else if (pointers.size === 2) {
+            var pts = Array.from(pointers.values());
+            pinchStart = {
+              dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+              scale: scale
+            };
+            dragStart = null;
+          }
+        });
+        stage.addEventListener("pointermove", function (e) {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 2 && pinchStart) {
+            var pts = Array.from(pointers.values());
+            var dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            var rect = stage.getBoundingClientRect();
+            var midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+            var midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+            if (pinchStart.dist > 0) setScale(pinchStart.scale * (dist / pinchStart.dist), midX, midY);
+          } else if (dragStart) {
+            var dx = e.clientX - dragStart.x;
+            var dy = e.clientY - dragStart.y;
+            if (Math.abs(dx) + Math.abs(dy) > 6) dragStart.moved = true;
+            if (scale > 1.01) {
+              tx = dragStart.tx + dx;
+              ty = dragStart.ty + dy;
+              render();
+              stage.classList.add("dragging");
+            }
+          }
+        });
+        function endPointer(e) {
+          var wasDrag = dragStart && dragStart.moved;
+          var swipeX = dragStart ? e.clientX - dragStart.x : 0;
+          var swipeY = dragStart ? e.clientY - dragStart.y : 0;
+          pointers.delete(e.pointerId);
+          if (pointers.size < 2) pinchStart = null;
+          if (pointers.size === 0) {
+            stage.classList.remove("dragging");
+            if (e.type === "pointerup" && wasDrag && scale <= 1.01 &&
+                Math.abs(swipeX) > 64 && Math.abs(swipeX) > Math.abs(swipeY) * 1.6) {
+              step(swipeX < 0 ? 1 : -1);
+            } else if (e.type === "pointerup" && !wasDrag) {
+              var now = Date.now();
+              var rect = stage.getBoundingClientRect();
+              var x = e.clientX - rect.left, y = e.clientY - rect.top;
+              if (now - lastTap < 350 && Math.hypot(x - lastTapX, y - lastTapY) < 60) {
+                setScale(scale > 1.01 ? 1 : 2.8, x, y);
+                lastTap = 0;
+              } else {
+                lastTap = now; lastTapX = x; lastTapY = y;
+              }
+            }
+            dragStart = null;
+          }
+        }
+        stage.addEventListener("pointerup", endPointer);
+        stage.addEventListener("pointercancel", endPointer);
+        stage.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          var rect = stage.getBoundingClientRect();
+          setScale(scale * (e.deltaY < 0 ? 1.18 : 1 / 1.18),
+                   e.clientX - rect.left, e.clientY - rect.top);
+          showChrome();
+        }, { passive: false });
+      })();
+
+      /* ================= Modo TV: slides para a TV do Salão =================
+         O mesmo link com ?tv=1 no final abre direto aqui, girando as
+         folhas sozinho. Sem o ?tv=1, entra pelo botão "modo TV".
+         Cada folha fica 15 segundos (dá para mudar com &tempo=20),
+         sobre um papel A4 de proporção exata (210:297) ocupando quase
+         toda a altura da tela, na versão grande e nítida. O reloginho
+         no canto superior esquerdo conta os segundos restantes.
+         OK/Enter ou clicar na folha amplia em metades (cima, baixo,
+         inteira) e a rotação pausa enquanto estiver ampliado. */
+      (function () {
+        var tv = document.getElementById("tv");
+        var main = document.getElementById("tv-main");
+        var img = document.getElementById("tv-img");
+        var secaoEl = document.getElementById("tv-secao");
+        var titleEl = document.getElementById("tv-title");
+        var subEl = document.getElementById("tv-sub");
+        var countEl = document.getElementById("tv-count");
+        var lugaresEl = document.getElementById("tv-lugares");
+        var paper = document.getElementById("tv-paper");
+        var clockEl = document.getElementById("tv-clock");
+        var clockRing = document.getElementById("tv-clock-ring");
+        var clockSec = document.getElementById("tv-clock-sec");
+        var btnPrev = document.getElementById("tv-prev");
+        var btnNext = document.getElementById("tv-next");
+        var btnPause = document.getElementById("tv-pause");
+        var btnZoom = document.getElementById("tv-zoom");
+        var figure = document.getElementById("tv-figure");
+        var zoomBadge = document.getElementById("tv-zoom-badge");
+        var btnFull = document.getElementById("tv-full");
+        var btnExit = document.getElementById("tv-exit");
+        var btnOpen = document.getElementById("tv-open");
+
+        var params = new URLSearchParams(location.search);
+        var tempo = parseInt(params.get("tempo"), 10);
+        var DURACAO = (tempo >= 5 && tempo <= 60 ? tempo : 15) * 1000;
+
+        /* Slides montados das próprias folhas do quadro, na mesma ordem. */
+        var slides = [{
+          titulo: true,
+          secao: "Congregação Jardim América · Rio Claro SP",
+          nome: "Quadro de Anúncios",
+          sub: "As folhas do quadro, uma por vez — do jeitinho que estão no Salão.",
+          duracao: 9000
+        }];
+        var lugares = [];
+        document.querySelectorAll("section.bloco").forEach(function (section) {
+          var secao = section.querySelector("h2").textContent.trim();
+          lugares.push(secao);
+          section.querySelectorAll(".folha").forEach(function (folha) {
+            var btn = folha.querySelector(".folha-abrir");
+            slides.push({
+              secao: secao,
+              nome: folha.querySelector(".folha-head h3").textContent.trim(),
+              sub: folha.querySelector(".folha-sub").textContent.trim(),
+              /* Na TV, a versão grande e nítida da folha (assets/tv/). */
+              full: btn.getAttribute("data-tv") || btn.getAttribute("data-full"),
+              w: parseInt(btn.querySelector("img").getAttribute("width"), 10) || 898,
+              h: parseInt(btn.querySelector("img").getAttribute("height"), 10) || 1125,
+              alt: btn.getAttribute("data-alt"),
+              duracao: DURACAO
+            });
+          });
+        });
+        lugares.forEach(function (nome) {
+          var li = document.createElement("li");
+          li.textContent = nome;
+          lugaresEl.appendChild(li);
+        });
+
+        var index = 0;
+        var tocando = false;
+        var restante = 0;
+        var ultimoTick = 0;
+        var timer = null;
+        var chromeTimer = null;
+        var zoom = 0; /* 0 = folha inteira, 1 = metade de cima, 2 = metade de baixo */
+        var lastFocus = null;
+        var wakeLock = null;
+
+        function preload(src) { if (src) { var i = new Image(); i.src = src; } }
+        /* Reloginho: anel que esvazia + segundos restantes; pausado ou
+           ampliado, o tempo para e aparece o sinal de pausa. */
+        var CLOCK_C = 263.9; /* circunferência do anel (r=42) */
+        function renderClock() {
+          var slide = slides[index];
+          var frac = slide && slide.duracao
+            ? Math.min(1, Math.max(0, restante / slide.duracao)) : 0;
+          clockRing.style.strokeDashoffset = (CLOCK_C * (1 - frac)).toFixed(1);
+          clockSec.textContent = Math.max(0, Math.ceil(restante / 1000));
+          clockEl.classList.toggle("paused", !tocando || zoom !== 0);
+        }
+        function applyZoom() {
+          tv.classList.toggle("zoom-top", zoom === 1);
+          tv.classList.toggle("zoom-bottom", zoom === 2);
+          zoomBadge.textContent = zoom === 1 ? "Metade de cima · OK para a de baixo"
+            : zoom === 2 ? "Metade de baixo · OK para a folha inteira" : "";
+          btnZoom.innerHTML = zoom === 0 ? "⊕ Ampliar" : "⊖ Folha inteira";
+          /* O título da seção fica sempre visível, também ampliado. */
+          if (zoom === 0 || !paper.clientWidth) {
+            paper.style.transform = "";
+          } else {
+            /* Dobra o papel A4, sem cortar as laterais da tela e sem
+               distorcer: cada metade mantém a proporção original. */
+            var cap = (window.innerWidth * 0.99) / paper.clientWidth;
+            var scale = Math.max(1, Math.min(2, cap));
+            paper.style.transform = "scale(" + scale.toFixed(3) + ")";
+          }
+          renderClock();
+          ultimoTick = 0;
+        }
+        function cycleZoom() {
+          if (slides[index].titulo) return;
+          zoom = (zoom + 1) % 3;
+          applyZoom();
+          showChrome();
+        }
+        function setZoomHalf(half) {
+          if (slides[index].titulo) return;
+          zoom = half;
+          applyZoom();
+          showChrome();
+        }
+        function show() {
+          var slide = slides[index];
+          restante = slide.duracao;
+          zoom = 0;
+          applyZoom();
+          tv.classList.toggle("is-title", !!slide.titulo);
+          tv.classList.toggle("is-landscape", !slide.titulo && slide.w > slide.h);
+          secaoEl.textContent = slide.secao;
+          titleEl.textContent = slide.nome;
+          subEl.textContent = slide.sub;
+          countEl.textContent = slide.titulo
+            ? slides.length - 1 + " folhas no quadro"
+            : "Folha " + index + " de " + (slides.length - 1);
+          paper.classList.toggle("landscape", slide.w > slide.h);
+          if (slide.full) {
+            img.alt = slide.alt;
+            img.width = slide.w;
+            img.height = slide.h;
+            img.src = slide.full;
+          } else {
+            img.removeAttribute("src");
+            img.alt = "";
+          }
+          renderClock();
+          main.classList.remove("troca");
+          void main.offsetWidth;
+          main.classList.add("troca");
+          preload(slides[(index + 1) % slides.length].full);
+          preload(slides[(index + 2) % slides.length].full);
+          /* Título da seção sempre visível: sem temporizador para sumir. */
+        }
+        function tick() {
+          if (!tocando) return;
+          /* Lendo ampliado, a folha não troca sozinha. */
+          if (zoom !== 0) { ultimoTick = Date.now(); renderClock(); return; }
+          var now = Date.now();
+          if (ultimoTick) restante -= now - ultimoTick;
+          ultimoTick = now;
+          renderClock();
+          if (restante <= 0) {
+            index = (index + 1) % slides.length;
+            show();
+          }
+        }
+        function setTocando(next) {
+          tocando = next;
+          btnPause.innerHTML = tocando ? "❚❚ Pausar" : "▶ Continuar";
+          btnPause.setAttribute("aria-label", tocando ? "Pausar os slides" : "Continuar os slides");
+          ultimoTick = 0;
+          renderClock();
+          clearInterval(timer);
+          /* Relógio leve, 5x por segundo: TV fraca também aguenta. */
+          if (tocando) timer = setInterval(tick, 200);
+          else showChrome(true);
+        }
+        function step(dir) {
+          index = (index + dir + slides.length) % slides.length;
+          show();
+          ultimoTick = 0;
+          showChrome();
+        }
+        function showChrome(manter) {
+          tv.classList.remove("controls-hidden");
+          clearTimeout(chromeTimer);
+          if (!manter && tocando) {
+            chromeTimer = setTimeout(function () {
+              if (tv.classList.contains("open") && tocando) {
+                tv.classList.add("controls-hidden");
+                if (tv.contains(document.activeElement)) tv.focus({ preventScroll: true });
+              }
+            }, 4500);
+          }
+        }
+        function pedirWakeLock() {
+          if (!("wakeLock" in navigator)) return;
+          navigator.wakeLock.request("screen").then(function (lock) {
+            wakeLock = lock;
+          }).catch(function () {});
+        }
+        function telaCheia() {
+          if (document.fullscreenElement) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          } else if (tv.requestFullscreen) {
+            var q = tv.requestFullscreen();
+            if (q && q.catch) q.catch(function () {});
+          }
+        }
+        function open(comGesto) {
+          if (tv.classList.contains("open")) return;
+          lastFocus = document.activeElement;
+          index = 0;
+          tv.hidden = false;
+          tv.classList.add("open");
+          document.body.classList.add("lb-open");
+          show();
+          setTocando(true);
+          showChrome();
+          pedirWakeLock();
+          if (comGesto) telaCheia();
+          tv.focus({ preventScroll: true });
+        }
+        function close() {
+          setTocando(false);
+          tv.classList.remove("open", "controls-hidden");
+          tv.hidden = true;
+          document.body.classList.remove("lb-open");
+          clearTimeout(chromeTimer);
+          img.removeAttribute("src");
+          if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+          if (document.fullscreenElement && document.exitFullscreen) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+          }
+          /* Sai do ?tv=1 sem recarregar, para o link voltar ao normal. */
+          if (params.has("tv")) {
+            params.delete("tv");
+            var query = params.toString();
+            history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
+          }
+          if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+        }
+
+        btnOpen.addEventListener("click", function () { open(true); });
+        btnPrev.addEventListener("click", function () { step(-1); });
+        btnNext.addEventListener("click", function () { step(1); });
+        btnPause.addEventListener("click", function () { setTocando(!tocando); showChrome(); });
+        btnZoom.addEventListener("click", cycleZoom);
+        figure.addEventListener("click", cycleZoom);
+        img.addEventListener("load", function () { if (zoom !== 0) applyZoom(); });
+        window.addEventListener("resize", function () { if (tv.classList.contains("open")) applyZoom(); });
+        btnFull.addEventListener("click", function () { telaCheia(); showChrome(); });
+        btnExit.addEventListener("click", close);
+        tv.addEventListener("pointermove", function () { showChrome(); }, { passive: true });
+        tv.addEventListener("pointerdown", function () { showChrome(); }, { passive: true });
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden && tv.classList.contains("open")) pedirWakeLock();
+          ultimoTick = 0;
+        });
+        document.addEventListener("keydown", function (e) {
+          if (!tv.classList.contains("open")) return;
+          showChrome();
+          if (e.key === "Escape") close();
+          else if (e.key === "ArrowLeft") step(-1);
+          else if (e.key === "ArrowRight") step(1);
+          else if (e.key === "ArrowUp") { e.preventDefault(); setZoomHalf(1); }
+          else if (e.key === "ArrowDown") { e.preventDefault(); setZoomHalf(2); }
+          else if (e.key === "Enter" &&
+                   (document.activeElement === tv || document.activeElement === document.body)) {
+            /* OK do controle remoto: inteira → cima → baixo → inteira. */
+            e.preventDefault();
+            cycleZoom();
+          }
+          else if (e.key === " " &&
+                   (document.activeElement === tv || document.activeElement === document.body)) {
+            e.preventDefault();
+            setTocando(!tocando);
+          }
+          else if (e.key === "f" || e.key === "F") telaCheia();
+        });
+
+        /* ?tv=1 (o link salvo na TV do Salão) abre girando sozinho. */
+        var querTv = params.has("tv") && params.get("tv") !== "0" ||
+                     document.documentElement.dataset.hatchTarget === "tv";
+        if (querTv) open(false);
+      })();
+    </script>
+  </body>
+</html>
